@@ -1,1 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>果真現打真果汁｜嘉義民雄・神農路在地現打鮮果飲</title>
+  <meta name="description" content="果真現打真果汁位於嘉義縣民雄鄉三興村神農路93號（中正大學旁），嚴選當季盛產水果與統一鮮奶、布丁、養樂多，提供現打果汁、鮮奶特調、養生熱飲與隱藏版1~9號混搭系列。" />
 
+  <!-- 載入 Google Fonts：日系明體 Noto Serif TC 與黑體 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            washi: {
+              bg: '#FAF8F5',      // 溫潤米白和紙底色
+              sand: '#F4F0E8',    // 柔和淺米卡色
+              border: '#E6DFD3',  // 暖灰細邊框
+              ink: '#2C2B29',     // 深炭墨字色
+              muted: '#6E6A63',   // 溫潤暖灰次要字
+              olive: '#5B7A5E',   // 鼠尾草抹茶綠主色
+              oliveDark: '#47624A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 細膩和紙質感底紋與平滑過場動畫 */
+    body {
+      background-color: #FAF8F5;
+      color: #2C2B29;
+      background-image: radial-gradient(#E6DFD3 0.55px, transparent 0.55px);
+      background-size: 24px 24px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 抽籤搖動動畫 */
+    @keyframes omikujiShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-4deg); }
+      40% { transform: rotate(4deg); }
+      60% { transform: rotate(-3deg); }
+      80% { transform: rotate(3deg); }
+    }
+
+    .shake-card {
+      animation: omikujiShake 0.45s ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-washi-olive/20 selection:text-washi-ink flex flex-col min-h-screen">
+
+  <!-- =========================================================
+       頂部極簡日系導覽列 (Sticky Header & Navigation)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-washi-bg/95 backdrop-blur-md border-b border-washi-border">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="主要網站導覽">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- 左側：日系果實線條徽章 + 品牌名稱 -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-washi-sand border border-washi-border flex items-center justify-center group-hover:border-washi-olive transition-colors shrink-0">
+            <!-- 極簡日系柑橘與葉片 SVG 徽章 -->
+            <svg class="w-6 h-6 text-washi-olive" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="18" r="9.5" stroke="currentColor" stroke-width="1.8" fill="#FAF8F5"/>
+              <path d="M16 8.5C16 6 18.5 4.5 21.5 5C20.5 7.5 18.5 8.5 16 8.5Z" fill="currentColor"/>
+              <path d="M16 8.5C15 6.5 13 5.5 11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="13.5" cy="15.5" r="0.9" fill="currentColor"/>
+              <circle cx="18.5" cy="16.5" r="0.9" fill="currentColor"/>
+              <circle cx="15.5" cy="20.5" r="0.9" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-washi-ink group-hover:text-washi-olive transition-colors">
+              果真現打真果汁
+            </span>
+            <span class="text-[11px] text-washi-muted tracking-widest">
+              嘉義民雄・神農路在地鮮榨
+            </span>
+          </div>
+        </a>
+
+        <!-- 桌面版導覽選單 -->
+        <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-washi-ink">
+          <a href="#about-preview" onclick="handleNavAction('about'); return false;" class="hover:text-washi-olive transition-colors py-2">
+            關於果真
+          </a>
+          <a href="#menu-preview" onclick="handleNavAction('menu'); return false;" class="hover:text-washi-olive transition-colors py-2">
+            果真菜單
+          </a>
+          <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-washi-olive transition-colors py-2">
+            <span>FB</span>
+            <span class="text-[11px] text-washi-muted" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-washi-olive transition-colors py-2">
+            <span>地圖</span>
+            <span class="text-[11px] text-washi-muted" aria-hidden="true">↗</span>
+          </a>
+          <a href="#recommend" onclick="scrollToHomeSection('recommend'); return false;" class="hover:text-washi-olive transition-colors py-2">
+            小編每日推薦
+          </a>
+          <a href="#contact" onclick="scrollToHomeSection('contact'); return false;" class="px-4 py-2 rounded-full border border-washi-olive text-washi-olive hover:bg-washi-olive hover:text-white transition-colors">
+            聯絡方式
+          </a>
+        </div>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <div class="md:hidden">
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="p-3 rounded-xl text-washi-ink hover:bg-washi-sand focus:outline-none"
+            aria-label="開啟導覽選單"
+          >
+            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 手機版下拉選單 -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-washi-border space-y-1 text-sm font-medium">
+        <a href="#about-preview" onclick="handleNavAction('about'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+          關於果真
+        </a>
+        <a href="#menu-preview" onclick="handleNavAction('menu'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+          果真菜單
+        </a>
+        <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+          <span>FB 粉絲專頁</span>
+          <span class="text-xs text-washi-muted">另開視窗 ↗</span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+          <span>Google 地圖導航</span>
+          <span class="text-xs text-washi-muted">另開視窗 ↗</span>
+        </a>
+        <a href="#recommend" onclick="scrollToHomeSection('recommend'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+          小編每日推薦
+        </a>
+        <a href="#contact" onclick="scrollToHomeSection('contact'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl bg-washi-olive text-white text-center mt-2">
+          聯絡方式與店鋪資訊
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       主要內容容器（包含三個 SPA 視圖：首頁 / 關於果真 / 果真菜單）
+       ========================================================= -->
+  <main class="flex-grow">
+
+    <!-- =======================================================
+         視圖 1：首頁 (#home)
+         ======================================================= -->
+    <div id="view-home" class="fade-in">
+
+      <!-- 1. 主視覺區 (Minimalist Japanese Hero) -->
+      <section class="relative py-16 sm:py-24 overflow-hidden">
+        <!-- 背景極淡植物線條裝飾 SVG -->
+        <svg class="hidden lg:block absolute right-8 top-10 w-64 h-64 text-washi-olive/10 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 170C65 120 110 75 165 35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M85 115C70 95 75 70 95 62C102 82 98 102 85 115Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M115 85C135 80 155 90 158 110C138 112 122 102 115 85Z" stroke="currentColor" stroke-width="2"/>
+          <circle cx="52" cy="145" r="18" stroke="currentColor" stroke-width="2"/>
+        </svg>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-washi-sand border border-washi-border text-xs tracking-[0.2em] text-washi-olive font-medium">
+            <span>嘉義民雄・神農路在地鮮榨</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-wider text-washi-ink leading-tight">
+            果真現打真果汁
+          </h1>
+
+          <p class="max-w-2xl mx-auto text-sm sm:text-base text-washi-muted leading-loose">
+            嚴選當季新鮮水果、統一鮮奶與統一布丁，現點現打、不加人工香精，<br class="hidden sm:inline" />
+            陪伴中正大學與民雄日常的純粹滋味。
+          </p>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <a href="#menu-preview" class="px-6 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors shadow-2xs">
+              瀏覽今日價目表
+            </a>
+            <a href="#recommend" class="px-6 py-3 rounded-xl bg-white border border-washi-border text-washi-ink text-sm font-medium hover:border-washi-olive transition-colors">
+              不知道喝什麼？試試抽籤
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 關於果真（首頁簡短描述 + 點擊進入詳細分頁） -->
+      <section id="about-preview" class="py-14 sm:py-20 border-t border-washi-border/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            
+            <!-- 左側：日系純樸手繪鮮果與鮮奶插圖卡片（零外部連結） -->
+            <div class="md:col-span-5">
+              <div class="rounded-2xl border border-washi-border bg-white p-3 shadow-2xs">
+                <div class="w-full h-72 rounded-xl bg-washi-sand/85 flex flex-col items-center justify-center p-6">
+                  <svg class="w-52 h-52" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="當季鮮果與統一鮮奶插圖">
+                    <circle cx="120" cy="120" r="92" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
+                    <!-- 統一鮮奶瓶造型 -->
+                    <path d="M72 98L80 78H102L110 98V166C110 170.4 106.4 174 102 174H80C75.6 174 72 170.4 72 166V98Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2.2" stroke-linejoin="round"/>
+                    <rect x="79" y="70" width="24" height="8" rx="3" fill="#5B7A5E" stroke="#2C2B29" stroke-width="1.8"/>
+                    <rect x="74" y="114" width="34" height="32" fill="#EAF0EA"/>
+                    <text x="91" y="134" text-anchor="middle" fill="#47624A" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="700">鮮奶</text>
+                    <!-- 現打果汁杯 -->
+                    <path d="M126 106H172L166 170C165.7 172.3 163.8 174 161.5 174H136.5C134.2 174 132.3 172.3 132 170L126 106Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M128 128C138 124 156 132 170 128L166 170H132L128 128Z" fill="#E3975B"/>
+                    <path d="M154 106L164 82L172 85" stroke="#5B7A5E" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- 柑橘水果 -->
+                    <circle cx="124" cy="164" r="17" fill="#EBC06D" stroke="#2C2B29" stroke-width="2"/>
+                    <path d="M124 147C128 139 137 139 139 145C133 148 127 148 124 147Z" fill="#5B7A5E"/>
+                  </svg>
+                  <span class="text-xs font-serif tracking-[0.2em] text-washi-muted mt-1">
+                    新鮮・營養・健康
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側：簡短店家介紹與進入詳細分頁按鈕 -->
+            <div class="md:col-span-7 space-y-5">
+              <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ABOUT US</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink">
+                關於果真
+              </h2>
+              <p class="text-washi-muted text-sm sm:text-base leading-loose">
+                「果真現打真果汁」位於嘉義縣民雄鄉三興村神農路 93 號，緊鄰國立中正大學。我們堅持每日挑選當季盛產水果，現點現切現打，鮮奶系列一律使用<strong class="text-washi-ink font-medium">統一鮮奶</strong>、布丁與多多則選用<strong class="text-washi-ink font-medium">統一布丁與養樂多</strong>，以 $25～$65 的平實銅板價陪伴大家每一天。
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('about')"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-washi-ink text-washi-ink text-sm font-medium hover:bg-washi-ink hover:text-washi-bg transition-colors cursor-pointer"
+                >
+                  <span>深入了解果真故事</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 果真菜單（參考濟濟一堂：單張日系手繪價目表縮圖卡片，點擊進入 #menu 分頁） -->
+      <section id="menu-preview" class="py-14 sm:py-20 bg-washi-sand/65 border-t border-washi-border/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          
+          <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">MENU</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink mt-1">
+            果真菜單
+          </h2>
+          <p class="text-sm text-washi-muted mt-2 mb-8">
+            收錄六大系列與隱藏版 1～9 號混搭特調，點擊下方菜單縮圖查看完整介紹
+          </p>
+
+          <!-- 單張可點擊菜單縮圖卡片 -->
+          <div
+            onclick="navigateTo('menu')"
+            onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); navigateTo('menu'); }"
+            role="button"
+            tabindex="0"
+            aria-label="點擊查看果真現打真果汁完整價目表與飲品介紹"
+            class="group max-w-2xl mx-auto rounded-2xl overflow-hidden border border-washi-border bg-white p-3 shadow-2xs hover:shadow-md hover:border-washi-olive/70 transition-all cursor-pointer"
+          >
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#F7F3EB]">
+              <!-- 內嵌日系六大系列價目表插圖（零外部圖片連結，清晰呈現） -->
+              <svg class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真六大飲品系列價目表縮圖">
+                <rect width="800" height="500" fill="#F7F3EB"/>
+                <!-- 看板 1：找果汁 -->
+                <rect x="34" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="34" y="54" width="114" height="42" rx="8" fill="#B85D43"/>
+                <text x="91" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找果汁</text>
+                <line x1="48" y1="120" x2="134" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="148" x2="134" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="176" x2="134" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="204" x2="134" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="232" x2="134" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="260" x2="134" y2="260" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="288" x2="134" y2="288" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="48" y1="316" x2="134" y2="316" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+
+                <!-- 看板 2：找鮮奶 -->
+                <rect x="158" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="158" y="54" width="114" height="42" rx="8" fill="#C97E49"/>
+                <text x="215" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找鮮奶</text>
+                <line x1="172" y1="120" x2="258" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="148" x2="258" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="176" x2="258" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="204" x2="258" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="232" x2="258" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="260" x2="258" y2="260" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="172" y1="288" x2="258" y2="288" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+
+                <!-- 看板 3：找養生 -->
+                <rect x="282" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="282" y="54" width="114" height="42" rx="8" fill="#5B7A5E"/>
+                <text x="339" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找養生</text>
+                <line x1="296" y1="120" x2="382" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="296" y1="148" x2="382" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="296" y1="176" x2="382" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="296" y1="204" x2="382" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="296" y1="232" x2="382" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="296" y1="260" x2="382" y2="260" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+
+                <!-- 看板 4：找多多・布丁 -->
+                <rect x="406" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="406" y="54" width="114" height="42" rx="8" fill="#55778E"/>
+                <text x="463" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="13" font-weight="700">找多多・布丁</text>
+                <line x1="420" y1="120" x2="506" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="420" y1="148" x2="506" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="420" y1="176" x2="506" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="420" y1="204" x2="506" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="420" y1="232" x2="506" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+
+                <!-- 看板 5：找冰沙 -->
+                <rect x="530" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="530" y="54" width="114" height="42" rx="8" fill="#786382"/>
+                <text x="587" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找冰沙</text>
+                <line x1="544" y1="120" x2="630" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="544" y1="148" x2="630" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="544" y1="176" x2="630" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="544" y1="204" x2="630" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+
+                <!-- 看板 6：混搭 1~9號 -->
+                <rect x="654" y="54" width="112" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
+                <rect x="654" y="54" width="112" height="42" rx="8" fill="#8C7355"/>
+                <text x="710" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="13" font-weight="700">混搭 1～9號</text>
+                <line x1="668" y1="120" x2="752" y2="120" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="668" y1="148" x2="752" y2="148" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="668" y1="176" x2="752" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="668" y1="204" x2="752" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
+              </svg>
+
+              <!-- 柔和遮罩與中央「菜單」點擊導引 -->
+              <div class="absolute inset-0 bg-washi-ink/45 group-hover:bg-washi-ink/55 transition-colors flex flex-col items-center justify-center p-6 text-white">
+                <span class="font-serif text-3xl sm:text-4xl font-bold tracking-[0.3em] border-b border-white/75 pb-2 pl-2">
+                  菜單
+                </span>
+                <span class="mt-3.5 text-xs sm:text-sm tracking-widest bg-white/20 backdrop-blur-xs px-5 py-2 rounded-full group-hover:bg-washi-olive transition-colors">
+                  點擊查看完整價目表與飲品介紹 →
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. 小編每日推薦（情境推薦切換 + 果真今日抽籤機） -->
+      <section id="recommend" class="py-14 sm:py-20 border-t border-washi-border/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          
+          <div class="text-center space-y-2">
+            <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">DAILY PICKS</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink">
+              小編每日推薦
+            </h2>
+            <p class="text-sm text-washi-muted">
+              依照今天的心情與狀態，為你挑選最適合的一杯現打鮮果飲
+            </p>
+          </div>
+
+          <!-- 情境推薦標籤頁 -->
+          <div class="space-y-6">
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="飲品情境推薦分類">
+              <button
+                type="button"
+                role="tab"
+                id="tab-sport"
+                aria-selected="true"
+                onclick="switchScenario('sport')"
+                class="scenario-tab px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-washi-olive text-white"
+              >
+                運動打完球補水
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-study"
+                aria-selected="false"
+                onclick="switchScenario('study')"
+                class="scenario-tab px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive"
+              >
+                熬夜趕報告提神
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-health"
+                aria-selected="false"
+                onclick="switchScenario('health')"
+                class="scenario-tab px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive"
+              >
+                日常健康養生
+              </button>
+            </div>
+
+            <!-- 情境飲品卡片容器 -->
+            <div id="scenario-cards" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- 由 JavaScript 動態渲染 3 張推薦卡片 -->
+            </div>
+          </div>
+
+          <!-- 果真今日抽籤機 (Japanese Omikuji Style) -->
+          <div class="max-w-2xl mx-auto pt-4">
+            <div id="omikuji-box" class="rounded-2xl bg-washi-sand border border-washi-border p-6 sm:p-8 text-center space-y-5 shadow-2xs">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-washi-border text-xs font-serif tracking-widest text-washi-olive">
+                <span>果真今日御神籤</span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-washi-ink">
+                選擇困難嗎？讓今日籤詩決定你的果汁
+              </h3>
+
+              <!-- 抽籤結果顯示框 -->
+              <div id="omikuji-result" class="rounded-xl bg-white border border-washi-border p-5 sm:p-6 min-h-[136px] flex flex-col items-center justify-center space-y-2">
+                <p class="text-sm text-washi-muted">
+                  點擊下方按鈕，從全店超過 50 款現打飲品與隱藏版混搭中抽取今日推薦！
+                </p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onclick="drawDailyJuice()"
+                  class="px-7 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors cursor-pointer shadow-2xs"
+                >
+                  抽一杯今日專屬果汁
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. 聯絡方式與店鋪資訊 (Contact & Location) -->
+      <section id="contact" class="py-14 sm:py-20 bg-washi-sand/65 border-t border-washi-border/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          
+          <div class="text-center space-y-2">
+            <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ACCESS & CONTACT</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink">
+              聯絡方式
+            </h2>
+            <p class="text-sm text-washi-muted">
+              歡迎傍晚下課後來神農路喝杯現打鮮果汁
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- 左側：店鋪詳細資訊卡 -->
+            <div class="md:col-span-6 rounded-2xl bg-white border border-washi-border p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-2xs">
+              <div class="space-y-5">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-washi-ink">果真現打真果汁</h3>
+                  <p class="text-xs text-washi-muted mt-1">嘉義民雄・中正大學神農路商圈</p>
+                </div>
+
+                <dl class="space-y-4 text-sm">
+                  <div class="flex items-start gap-3">
+                    <span class="px-2.5 py-0.5 rounded bg-washi-sand text-washi-olive font-medium text-xs shrink-0 mt-0.5">地址</span>
+                    <dd class="text-washi-ink leading-relaxed">621嘉義縣民雄鄉三興村神農路93號</dd>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <span class="px-2.5 py-0.5 rounded bg-washi-sand text-washi-olive font-medium text-xs shrink-0 mt-0.5">電話</span>
+                    <dd>
+                      <a href="tel:0958165067" class="text-washi-ink font-medium hover:text-washi-olive underline decoration-washi-border underline-offset-4">
+                        0958-165-067
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <span class="px-2.5 py-0.5 rounded bg-washi-sand text-washi-olive font-medium text-xs shrink-0 mt-0.5">時間</span>
+                    <dd class="text-washi-ink">每日 17:00 開始營業（現打新鮮供應，售完為止）</dd>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <span class="px-2.5 py-0.5 rounded bg-washi-sand text-washi-olive font-medium text-xs shrink-0 mt-0.5">社群</span>
+                    <dd>
+                      <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-washi-olive font-medium hover:underline">
+                        <span>果真現打果汁 Facebook 專頁</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors">
+                  開啟 Google 地圖導航 ↗
+                </a>
+                <a href="tel:0958165067" class="px-5 py-3 rounded-xl border border-washi-border bg-washi-sand/60 text-washi-ink text-sm font-medium hover:border-washi-olive transition-colors">
+                  撥打電話
+                </a>
+              </div>
+            </div>
+
+            <!-- 右側：日系地圖位置卡片 + 互動 Google Map -->
+            <div class="md:col-span-6 rounded-2xl bg-white border border-washi-border overflow-hidden flex flex-col shadow-2xs min-h-[300px]">
+              <iframe
+                title="果真現打真果汁 Google 地圖位置"
+                src="https://maps.google.com/maps?q=621%E5%98%89%E7%BE%A9%E7%B8%A3%E6%B0%91%E9%9B%84%E9%84%89%E4%B8%89%E8%88%88%E6%9D%91%E7%A5%9E%E8%BE%B2%E8%B7%AF93%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full min-h-[300px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =======================================================
+         視圖 2：關於果真 詳細分頁 (#about)
+         ======================================================= -->
+    <div id="view-about" class="hidden fade-in py-10 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <!-- 頂部返回與麵包屑導覽 -->
+        <div class="flex items-center justify-between border-b border-washi-border pb-4">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-sm font-medium text-washi-muted hover:text-washi-ink transition-colors cursor-pointer">
+            <span>← 返回首頁</span>
+          </button>
+          <span class="text-xs text-washi-muted">首頁 / 關於果真</span>
+        </div>
+
+        <article class="rounded-2xl bg-white border border-washi-border p-6 sm:p-12 shadow-2xs space-y-10">
+          
+          <!-- 文章標頭 -->
+          <header class="text-center max-w-2xl mx-auto space-y-3">
+            <span class="text-xs tracking-[0.25em] text-washi-olive uppercase">OUR STORY</span>
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold text-washi-ink leading-snug">
+              每一杯都是「果真」實在的好味道
+            </h1>
+            <p class="text-sm text-washi-muted">
+              紮根嘉義民雄神農路，為中正大學師生與在地鄰里準備的日常鮮果飲
+            </p>
+          </header>
+
+          <!-- 日系手繪店鋪理念橫幅 SVG（零外部圖片連結） -->
+          <div class="rounded-xl border border-washi-border bg-washi-sand/75 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <svg class="w-32 h-32 shrink-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真新鮮現打插圖">
+              <circle cx="70" cy="70" r="62" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
+              <path d="M46 52H94L88 106C87.7 108.3 85.8 110 83.5 110H56.5C54.2 110 52.3 108.3 52 106L46 52Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2"/>
+              <path d="M48 72C58 68 78 76 92 72L88 106H52L48 72Z" fill="#7B9B7E"/>
+              <circle cx="88" cy="48" r="13" fill="#EBC06D" stroke="#2C2B29" stroke-width="1.8"/>
+              <path d="M66 52L76 30L84 33" stroke="#5B7A5E" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="text-center sm:text-left space-y-2 max-w-md">
+              <p class="font-serif text-lg font-bold text-washi-ink">「新鮮・營養・健康」</p>
+              <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
+                從傍晚五點亮起燈光開始，我們把當季最飽滿的水果削皮切塊，只為讓下課、下班或運動完的你，能用最沒有負擔的價格喝到真材實料。
+              </p>
+            </div>
+          </div>
+
+          <!-- 品牌初心 -->
+          <section class="space-y-3">
+            <h2 class="font-serif text-xl font-bold text-washi-ink border-l-4 border-washi-olive pl-3">
+              品牌初心：堅持現點現打與當季盛產
+            </h2>
+            <p class="text-sm sm:text-base text-washi-ink/90 leading-loose">
+              「果真現打真果汁」坐落於嘉義縣民雄鄉三興村神農路 93 號。我們相信果汁最動人的風味來自水果本身的自然甜度與香氣，因此店內水果皆依季節盛產進貨（如夏季香甜的芒果、秋冬濃郁的草莓與酪梨），接單後才現打製作，保留最完整的膳食纖維與維生素。
+            </p>
+          </section>
+
+          <!-- 三大安心堅持 -->
+          <section class="space-y-4">
+            <h2 class="font-serif text-xl font-bold text-washi-ink border-l-4 border-washi-olive pl-3">
+              三大安心堅持
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-xl bg-washi-sand/70 border border-washi-border p-5 space-y-2">
+                <span class="text-xs font-serif tracking-widest text-washi-olive font-bold">01 / 乳品與配料</span>
+                <h3 class="font-serif text-base font-bold text-washi-ink">100% 統一品牌乳品</h3>
+                <p class="text-xs text-washi-muted leading-relaxed">
+                  店內所有鮮奶系列一律使用「統一鮮奶」，布丁與多多系列則堅持採用「統一布丁」與「養樂多」，絕不使用奶精粉替代。
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-washi-sand/70 border border-washi-border p-5 space-y-2">
+                <span class="text-xs font-serif tracking-widest text-washi-olive font-bold">02 / 暖心養生系列</span>
+                <h3 class="font-serif text-base font-bold text-washi-ink">多款穀物現打熱飲</h3>
+                <p class="text-xs text-washi-muted leading-relaxed">
+                  除了冰涼果汁，我們也準備了芋頭、南瓜、薏仁、紅豆沙、綠豆沙等十款養生鮮奶，天冷時可做成溫熱飲品暖胃又飽足。
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-washi-sand/70 border border-washi-border p-5 space-y-2">
+                <span class="text-xs font-serif tracking-widest text-washi-olive font-bold">03 / 民雄在地人情味</span>
+                <h3 class="font-serif text-base font-bold text-washi-ink">學生友善銅板價格</h3>
+                <p class="text-xs text-washi-muted leading-relaxed">
+                  全店飲品落在 $25 至 $65 之間，大杯（L）與中杯（M）僅差 5 元，讓大家天天喝鮮果汁也不傷荷包。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 店鋪日常與點餐小貼士 -->
+          <section class="rounded-xl bg-washi-bg border border-washi-border p-6 space-y-3">
+            <h2 class="font-serif text-lg font-bold text-washi-ink">
+              店鋪日常與點餐小貼士
+            </h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-washi-muted leading-relaxed list-disc list-inside">
+              <li><strong class="text-washi-ink font-medium">混搭特調點餐秘訣：</strong>牆面上的「混搭系列（1～9 號）」有多種水果黃金比例組合，現場點餐時請直接報<strong class="text-washi-ink font-medium">數字編號</strong>即可快速製作！</li>
+              <li><strong class="text-washi-ink font-medium">季節限定品項：</strong>芒果、草莓、酪梨、柳橙、葡萄柚等品項依當季盛產供應，非產季期間可先來電或現場詢問。</li>
+              <li><strong class="text-washi-ink font-medium">熱飲標記：</strong>菜單上標示「可做熱飲」的品項（如檸檬汁、蜂蜜檸檬、蜂蜜鮮奶、布丁鮮奶及全系列養生鮮奶），晚上微涼時喝起來特別舒服。</li>
+            </ul>
+          </section>
+
+          <!-- 底部行動按鈕 -->
+          <div class="pt-2 flex flex-wrap justify-center gap-4">
+            <button type="button" onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors cursor-pointer">
+              前往查看果真完整菜單 →
+            </button>
+            <button type="button" onclick="navigateTo('home')" class="px-6 py-3 rounded-xl border border-washi-border text-washi-ink text-sm font-medium hover:bg-washi-sand transition-colors cursor-pointer">
+              回到首頁
+            </button>
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         視圖 3：果真菜單 完整價目與飲品介紹分頁 (#menu)
+         ======================================================= -->
+    <div id="view-menu" class="hidden fade-in py-10 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- 頂部返回與麵包屑導覽 -->
+        <div class="flex items-center justify-between border-b border-washi-border pb-4">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-sm font-medium text-washi-muted hover:text-washi-ink transition-colors cursor-pointer">
+            <span>← 返回首頁</span>
+          </button>
+          <span class="text-xs text-washi-muted">首頁 / 果真完整菜單</span>
+        </div>
+
+        <!-- 標題與店內小叮嚀 -->
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs tracking-[0.25em] text-washi-olive uppercase">FULL MENU</span>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-washi-ink">
+            果真現打真果汁・全品項價目表
+          </h1>
+          <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
+            ※ 水果有季節性，以當季盛產為主 ｜ ※ 本店使用統一鮮奶、統一布丁、養樂多 ｜ ※ 混搭系列請用數字點購
+          </p>
+        </div>
+
+        <!-- 分類篩選按鈕與關鍵字搜尋欄 -->
+        <div class="rounded-2xl bg-white border border-washi-border p-4 sm:p-6 space-y-4 shadow-2xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- 六大分類按鈕 -->
+            <div id="menu-category-filters" class="flex flex-wrap gap-2">
+              <button type="button" data-cat="all" onclick="filterMenu('all')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-olive text-white cursor-pointer transition-colors">
+                全部飲品 (54)
+              </button>
+              <button type="button" data-cat="找果汁" onclick="filterMenu('找果汁')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                找果汁
+              </button>
+              <button type="button" data-cat="找鮮奶" onclick="filterMenu('找鮮奶')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                找鮮奶
+              </button>
+              <button type="button" data-cat="找養生" onclick="filterMenu('找養生')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                找養生
+              </button>
+              <button type="button" data-cat="找多多・布丁" onclick="filterMenu('找多多・布丁')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                找多多・布丁
+              </button>
+              <button type="button" data-cat="找冰沙" onclick="filterMenu('找冰沙')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                找冰沙
+              </button>
+              <button type="button" data-cat="混搭特調" onclick="filterMenu('混搭特調')" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors">
+                混搭特調 1-9號
+              </button>
+            </div>
+
+            <!-- 搜尋輸入框 -->
+            <div class="relative w-full md:w-64 shrink-0">
+              <input
+                type="text"
+                id="menu-search-input"
+                oninput="renderMenuGrid()"
+                placeholder="搜尋水果或飲品（如：木瓜、酪梨）"
+                aria-label="搜尋飲品名稱或水果成分"
+                class="w-full pl-9 pr-4 py-2 rounded-xl bg-washi-bg border border-washi-border text-sm text-washi-ink placeholder:text-washi-muted/70 focus:outline-none focus:border-washi-olive"
+              />
+              <svg class="w-4 h-4 text-washi-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 飲品卡片網格容器 -->
+        <div id="menu-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 由 JavaScript 動態渲染所有飲品詳細介紹卡 -->
+        </div>
+
+        <!-- 無搜尋結果提示 -->
+        <div id="menu-empty-state" class="hidden rounded-2xl bg-white border border-washi-border p-12 text-center space-y-3">
+          <p class="font-serif text-lg text-washi-ink">找不到符合關鍵字的飲品</p>
+          <p class="text-xs text-washi-muted">試試搜尋「芭樂」、「鮮奶」、「薏仁」或切換上方分類標籤</p>
+          <button type="button" onclick="resetMenuFilters()" class="mt-2 px-5 py-2 rounded-xl bg-washi-sand border border-washi-border text-xs font-medium text-washi-ink hover:border-washi-olive cursor-pointer">
+            顯示全部飲品
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       極簡日系頁尾 (Minimalist Japanese Footer)
+       ========================================================= -->
+  <footer class="border-t border-washi-border bg-washi-bg py-10 text-center text-xs text-washi-muted space-y-3">
+    <div class="flex items-center justify-center gap-2">
+      <svg class="w-4 h-4 text-washi-olive" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="18" r="9.5" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 8.5C16 6 18.5 4.5 21.5 5C20.5 7.5 18.5 8.5 16 8.5Z" fill="currentColor"/>
+      </svg>
+      <span class="font-serif text-sm font-bold text-washi-ink tracking-wider">果真現打真果汁</span>
+    </div>
+    <p>621嘉義縣民雄鄉三興村神農路93號 ｜ 電話：0958-165-067 ｜ 每日 17:00 開始營業</p>
+    <div class="flex flex-wrap justify-center gap-4 pt-1 text-washi-ink/80">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-washi-olive">首頁</a>
+      <span>·</span>
+      <a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-washi-olive">關於果真</a>
+      <span>·</span>
+      <a href="#menu" onclick="navigateTo('menu'); return false;" class="hover:text-washi-olive">果真菜單</a>
+      <span>·</span>
+      <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="hover:text-washi-olive">Facebook</a>
+    </div>
+    <p class="pt-1 opacity-70">© 2026 果真現打真果汁 Guozhen Fresh Juice. All Rights Reserved.</p>
+  </footer>
+
+  <!-- =========================================================
+       完整飲品資料庫與互動邏輯腳本
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 果真現打真果汁完整菜單資料（54 款品項，包含 M/L 價格、可熱飲、季節限定與風味描述）
+    // ---------------------------------------------------------
+    const MENU_DATA = [
+      // === 找果汁 (14款) ===
+      { category: '找果汁', name: '蜂蜜汁', price: 'L $25', hot: true, seasonal: false, desc: '嚴選純天然龍眼花蜜黃金比例沖調，清甜潤喉、不膩口，溫熱飲用也十分溫潤舒心。' },
+      { category: '找果汁', name: '西瓜汁', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '現切紅肉大西瓜直接鮮榨，保留飽滿水分與自然清甜，打完球或夏日消暑的第一首選。' },
+      { category: '找果汁', name: '芭樂汁', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '選用脆甜珍珠芭樂去籽現打，口感綿密帶著淡淡果香，富含維他命 C 的高 CP 值經典。' },
+      { category: '找果汁', name: '鳳梨汁', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '香甜多汁的台灣金鑽鳳梨現打，酸甜平衡、果香濃郁，飯後來一杯清爽又解膩。' },
+      { category: '找果汁', name: '檸檬汁', price: 'M $30 / L $35', hot: true, seasonal: false, desc: '每日新鮮現榨屏東綠檸檬，酸香純粹醒腦，可依喜好調整甜度或做成暖胃熱檸檬飲。' },
+      { category: '找果汁', name: '蜂蜜檸檬', price: 'M $30 / L $35', hot: true, seasonal: false, desc: '新鮮檸檬汁融入醇厚花蜜，酸甜交織出清爽層次，冷飲沁涼、熱飲潤喉。' },
+      { category: '找果汁', name: '梅子檸檬', price: 'M $30 / L $35', hot: true, seasonal: false, desc: '在鮮榨檸檬中加入古早味話梅提味，微鹹回甘的酸甜滋味，生津止渴超開胃。' },
+      { category: '找果汁', name: '奇異果汁', price: 'L $40', hot: false, seasonal: false, desc: '整顆新鮮奇異果現切現打，保留細緻果籽與酸甜果肉，滿滿維他命 C 幫熬夜補元氣。' },
+      { category: '找果汁', name: '綜合果汁', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '集結當日多種新鮮時令水果現打調和，每一口都能喝到豐富果香與自然層次。' },
+      { category: '找果汁', name: '芒果汁', price: 'M $45 / L $50', hot: false, seasonal: true, desc: '夏季盛產香甜愛文芒果現打，果泥濃郁滑順、香氣撲鼻，季節限定的熱帶享受。' },
+      { category: '找果汁', name: '蘋果汁', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '脆甜富士蘋果帶皮洗淨現榨，清香順口、自然甘甜，大小朋友都喜愛的溫和果汁。' },
+      { category: '找果汁', name: '葡萄柚蜜', price: 'M $40 / L $45', hot: false, seasonal: true, desc: '新鮮紅寶石葡萄柚現榨搭配溫潤蜂蜜，中和微苦澀味，留下清新的柑橘果香。' },
+      { category: '找果汁', name: '梅子葡萄柚', price: 'M $40 / L $45', hot: false, seasonal: true, desc: '酸香多汁的鮮榨葡萄柚遇上甘甜話梅，果酸與梅香完美融合，爽口又迷人。' },
+      { category: '找果汁', name: '柳橙汁', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '當季新鮮柳丁現切鮮榨，喝得到細緻天然果粒與陽光般的清甜橙香。' },
+
+      // === 找鮮奶 (13款) ===
+      { category: '找鮮奶', name: '西瓜鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '清甜紅西瓜汁與香醇統一鮮奶比例調和，粉嫩色澤與清爽奶香，夏日必喝消暑特調。' },
+      { category: '找鮮奶', name: '木瓜鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '店內超人氣招牌！熟度恰到好處的紅肉木瓜搭配統一鮮奶，現打成綿密濃郁的經典滋味。' },
+      { category: '找鮮奶', name: '鳳梨鮮奶', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '香甜鳳梨果香融入滑順統一鮮奶，微酸果韻讓奶香更顯清爽不膩。' },
+      { category: '找鮮奶', name: '蘋果鮮奶', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '新鮮蘋果現打結合統一鮮奶，清雅果甜與溫潤乳香交融，口感細緻順口。' },
+      { category: '找鮮奶', name: '芭樂鮮奶', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '珍珠芭樂特有的清香與統一鮮奶完美搭配，喝起來濃醇滑順、飽足感十足。' },
+      { category: '找鮮奶', name: '香蕉鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '熟成台灣香蕉搭配統一鮮奶現打，香濃滑順、富含鉀離子與能量，運動後補充最推薦。' },
+      { category: '找鮮奶', name: '綜合鮮奶', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '多種當季新鮮水果與統一鮮奶一同打製，層次豐富香醇，銅板價就能享受多重營養。' },
+      { category: '找鮮奶', name: '芒果鮮奶', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '當季香甜芒果果肉結合統一鮮奶，濃郁果香與絲滑奶韻交織，夏季限定的幸福滋味。' },
+      { category: '找鮮奶', name: '草莓鮮奶', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '秋冬限定！新鮮草莓現打融入統一鮮奶，酸甜莓果香氣與粉嫩色澤讓人一喝就愛上。' },
+      { category: '找鮮奶', name: '酪梨鮮奶', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '嚴選完熟台灣酪梨搭配統一鮮奶，打製出如奶油般絲滑厚實的口感，營養滿分。' },
+      { category: '找鮮奶', name: '柳橙鮮奶', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '新鮮現榨柳橙汁結合統一鮮奶，柑橘清香與醇厚乳香平衡得恰到好處。' },
+      { category: '找鮮奶', name: '蜂蜜鮮奶', price: 'L $40', hot: true, seasonal: false, desc: '香純統一鮮奶調入天然龍眼蜂蜜，溫潤甘甜、香氣迷人，傍晚微涼時點一杯熱飲最療癒。' },
+      { category: '找鮮奶', name: '布丁鮮奶', price: 'L $45', hot: true, seasonal: false, desc: '整顆統一布丁與統一鮮奶現打融合，焦糖蛋香與濃醇鮮奶雙重享受，冷熱皆宜。' },
+
+      // === 找養生 (10款，全系列可做熱飲) ===
+      { category: '找養生', name: '芋頭鮮奶', price: 'M $50 / L $55', hot: true, seasonal: false, desc: '綿密鬆軟的蒸煮芋頭搭配統一鮮奶現打，濃郁芋香在口中化開，冷熱飲都超級滿足。' },
+      { category: '找養生', name: '南瓜鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '金黃香甜的熟南瓜與統一鮮奶打製，自然甘甜、口感絲滑，富含膳食纖維與胡蘿蔔素。' },
+      { category: '找養生', name: '薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '慢火熬煮至軟糯的薏仁搭配統一鮮奶，清爽穀物香氣與乳香融合，日常保養首選。' },
+      { category: '找養生', name: '紅豆沙鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '綿密香甜的紅豆沙與統一鮮奶現打，豆香濃郁不死甜，做成熱飲更是暖心又暖胃。' },
+      { category: '找養生', name: '綠豆沙鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '古早味綿密綠豆沙融入香醇統一鮮奶，清香消暑、口感滑順，學生族群最愛的經典款。' },
+      { category: '找養生', name: '薏仁紅豆鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '軟糯薏仁與香甜紅豆沙雙重穀物搭配統一鮮奶，口感厚實溫潤，一杯就有滿滿飽足感。' },
+      { category: '找養生', name: '薏仁綠豆鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '清爽薏仁結合消暑綠豆沙與統一鮮奶，雙重穀物清香交織，順口無負擔。' },
+      { category: '找養生', name: '芋頭薏仁鮮奶', price: 'M $50 / L $55', hot: true, seasonal: false, desc: '濃郁芋頭泥加上滑順薏仁與統一鮮奶，雙倍綿密口感，芋頭控與養生族必點組合。' },
+      { category: '找養生', name: '南瓜薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '香甜南瓜泥與清爽薏仁融入統一鮮奶，溫潤順口、營養均衡，晚上讀書肚子餓的好夥伴。' },
+      { category: '找養生', name: '芋頭紅豆鮮奶', price: 'M $50 / L $55', hot: true, seasonal: false, desc: '綿密芋頭與香濃紅豆沙加上統一鮮奶現打，濃醇雙重奏，冬天來一杯熱飲幸福感爆棚。' },
+
+      // === 找多多・布丁 (10款) ===
+      { category: '找多多・布丁', name: '草莓多多', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '季節限定新鮮草莓現打結合正品養樂多，酸甜果香與乳酸風味完美契合，清爽迷人。' },
+      { category: '找多多・布丁', name: '鳳梨多多', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '香甜金鑽鳳梨汁搭配養樂多，酸酸甜甜超順口，幫助消化又解膩。' },
+      { category: '找多多・布丁', name: '蘋果多多', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '現榨清甜蘋果汁融入養樂多，果香與乳酸微酸交融，口感輕盈無負擔。' },
+      { category: '找多多・布丁', name: '芒果多多', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '夏季愛文芒果果泥搭配養樂多現打，濃郁熱帶果香中帶著清爽酸甜，夏日人氣王。' },
+      { category: '找多多・布丁', name: '奇異果多多', price: 'L $50', hot: false, seasonal: false, desc: '新鮮奇異果現打結合養樂多，雙重酸甜滋味清爽提神，維他命 C 與好菌一次擁有。' },
+      { category: '找多多・布丁', name: '檸檬多多', price: 'L $45', hot: false, seasonal: false, desc: '現榨屏東綠檸檬汁搭配養樂多，酸香明亮、沁涼暢快，吃完正餐來一杯最爽口。' },
+      { category: '找多多・布丁', name: '柳橙多多', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '當季新鮮柳橙現榨結合養樂多，柑橘清香與乳酸酸甜交織，喝得到自然果粒感。' },
+      { category: '找多多・布丁', name: '葡萄柚多多', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '鮮榨紅寶石葡萄柚加入養樂多調和，酸甜清爽、尾韻回甘，深受女同學喜愛。' },
+      { category: '找多多・布丁', name: '百香果多多', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '香氣濃郁的埔里百香果原汁搭配養樂多，咬得到脆脆百香果籽，酸甜開胃第一名。' },
+      { category: '找多多・布丁', name: '酪梨布丁鮮奶', price: 'M $60 / L $65', hot: false, seasonal: true, desc: '鎮店頂級招牌！完熟酪梨＋整顆統一布丁＋統一鮮奶現打，焦糖香與酪梨奶香濃醇無比。' },
+
+      // === 找冰沙 (8款) ===
+      { category: '找冰沙', name: '鳳梨冰沙', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '新鮮鳳梨現打成綿密碎冰沙，果香十足、沁涼消暑，銅板價就能享受清涼暢快。' },
+      { category: '找冰沙', name: '多多冰沙', price: 'L $35', hot: false, seasonal: false, desc: '整瓶養樂多現打成細緻冰沙，酸甜冰涼、入口即化，重溫最純粹的童年消暑滋味。' },
+      { category: '找冰沙', name: '檸檬冰沙', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '現榨新鮮檸檬汁打製成細膩冰沙，酸香透心涼，暑氣全消的清爽之選。' },
+      { category: '找冰沙', name: '蘋果冰沙', price: 'M $30 / L $35', hot: false, seasonal: false, desc: '清甜蘋果現打成細緻冰沙，果香淡雅清涼，口感綿密滑順不刺喉。' },
+      { category: '找冰沙', name: '草莓冰沙', price: 'M $45 / L $50', hot: false, seasonal: true, desc: '季節限定新鮮草莓現打冰沙，滿滿天然莓果酸甜與細碎冰晶，視覺與味覺雙重享受。' },
+      { category: '找冰沙', name: '奇異果冰沙', price: 'L $40', hot: false, seasonal: false, desc: '整顆奇異果現打成翠綠冰沙，酸甜果肉與細冰融合，沁涼又富含維他命 C。' },
+      { category: '找冰沙', name: '芒果冰沙', price: 'M $45 / L $50', hot: false, seasonal: true, desc: '當季香甜愛文芒果現打冰沙，濃郁果泥口感彷彿在吃新鮮芒果雪泥，夏日必點。' },
+      { category: '找冰沙', name: '百香果冰沙', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '酸香濃郁的百香果現打成冰沙，果香四溢、清涼解渴，午後提神最對味。' },
+
+      // === 混搭特調 1~9號 (請用數字點購) ===
+      { category: '混搭特調', name: '1號｜奇異果＋鳳梨＋蘋果', price: '$45', hot: false, seasonal: false, desc: '【點餐請報 1 號】奇異果的微酸、鳳梨的濃郁與蘋果的清甜三者交織，維他命 C 滿點的黃金果汁組合。' },
+      { category: '混搭特調', name: '2號｜鳳梨＋芭樂', price: '$40', hot: false, seasonal: false, desc: '【點餐請報 2 號】珍珠芭樂的綿密果香搭配金鑽鳳梨的酸甜多汁，口感濃郁順口、層次分明。' },
+      { category: '混搭特調', name: '3號｜香蕉＋芭樂＋鮮奶', price: '$50', hot: false, seasonal: false, desc: '【點餐請報 3 號】香濃香蕉與清香芭樂融入統一鮮奶，打製出絲滑厚實的雙果鮮奶，飽足感極佳。' },
+      { category: '混搭特調', name: '4號｜鳳梨＋蘋果＋檸檬', price: '$40', hot: false, seasonal: false, desc: '【點餐請報 4 號】鳳梨與蘋果的雙重果甜中點綴現榨檸檬清香，酸甜明亮、清爽解膩。' },
+      { category: '混搭特調', name: '5號｜芭樂＋鳳梨＋蘋果＋香蕉＋檸檬', price: '$40', hot: false, seasonal: false, desc: '【點餐請報 5 號】店內超人氣五果大滿貫！一次喝到五種新鮮水果的豐富營養與和諧果香，CP 值破表。' },
+      { category: '混搭特調', name: '6號｜草莓＋香蕉＋鮮奶', price: '$60', hot: false, seasonal: true, desc: '【點餐請報 6 號・季節限定】酸甜草莓與香濃香蕉搭配統一鮮奶，經典歐美奶昔風味，濃郁又迷人。' },
+      { category: '混搭特調', name: '7號｜香蕉＋芭樂＋草莓', price: '$50', hot: false, seasonal: true, desc: '【點餐請報 7 號・季節限定】草莓的莓果香氣結合芭樂清香與香蕉綿密口感，純果汁也能喝出奶昔般的滑順。' },
+      { category: '混搭特調', name: '8號｜香蕉＋芭樂＋芒果', price: '$55', hot: false, seasonal: true, desc: '【點餐請報 8 號・季節限定】夏季盛產芒果融入香濃香蕉與珍珠芭樂，三重熱帶果香濃郁奔放。' },
+      { category: '混搭特調', name: '9號｜百香果＋檸檬＋蜂蜜', price: '$40', hot: false, seasonal: false, desc: '【點餐請報 9 號】埔里百香果與新鮮檸檬的雙重果酸，佐以天然龍眼蜂蜜圓潤收尾，酸甜生津超消暑。' }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. 小編每日推薦：三大情境資料
+    // ---------------------------------------------------------
+    const SCENARIO_DATA = {
+      sport: [
+        {
+          tag: '補水消暑首選',
+          name: '西瓜汁',
+          price: 'M $35 / L $40',
+          reason: '剛打完系籃、系排滿頭大汗？現切紅肉西瓜水分飽滿又清甜，大口喝下瞬間降溫解渴。'
+        },
+        {
+          tag: '酸甜生津解渴',
+          name: '蜂蜜檸檬',
+          price: 'M $30 / L $35',
+          reason: '現榨綠檸檬補充維他命 C 與電解質，搭配天然花蜜潤喉不咬胃，運動後喝起來格外清爽。'
+        },
+        {
+          tag: '補充體力能量',
+          name: '香蕉鮮奶',
+          price: 'M $45 / L $50',
+          reason: '台灣熟成香蕉富含鉀離子與天然碳水，結合香醇統一鮮奶，幫消耗體力的肌肉快速補元氣。'
+        }
+      ],
+      study: [
+        {
+          tag: '維他命 C 醒腦',
+          name: '奇異果汁',
+          price: 'L $40',
+          reason: '趕期末報告與專題熬夜精神不濟？整顆新鮮奇異果現打，自然果酸瞬間喚醒味蕾與思緒。'
+        },
+        {
+          tag: '五果營養應援',
+          name: '5號｜五果混搭特調',
+          price: '$40',
+          reason: '芭樂＋鳳梨＋蘋果＋香蕉＋檸檬一次補足五種水果營養，銅板價就能為熬夜讀書應援。'
+        },
+        {
+          tag: '酸香暢快提神',
+          name: '百香果多多',
+          price: 'M $40 / L $45',
+          reason: '濃郁百香果香氣配上養樂多，酸甜滋味讓人精神一振，邊打報告邊喝超級順口。'
+        }
+      ],
+      health: [
+        {
+          tag: '店內頂級招牌',
+          name: '酪梨布丁鮮奶',
+          price: 'M $60 / L $65',
+          reason: '完熟台灣酪梨富含優質植物油脂，加上統一鮮奶與統一布丁現打，口感綿密厚實超滿足。'
+        },
+        {
+          tag: '經典潤澤順口',
+          name: '木瓜鮮奶',
+          price: 'M $45 / L $50',
+          reason: '每天外食少吃蔬果？香甜紅肉木瓜搭配統一鮮奶現點現打，天然酵素與乳香溫和無負擔。'
+        },
+        {
+          tag: '穀物暖心養生',
+          name: '薏仁紅豆鮮奶（可熱）',
+          price: 'M $40 / L $45',
+          reason: '軟糯薏仁與綿密紅豆沙融入統一鮮奶，晚餐想吃輕食或天冷想暖胃時，來一杯剛剛好。'
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 3. SPA 分頁導航與瀏覽器 Hash 狀態管理 (#home, #about, #menu)
+    // ---------------------------------------------------------
+    let currentView = 'home';
+    let currentCategory = 'all';
+
+    function navigateTo(viewName) {
+      const validViews = ['home', 'about', 'menu'];
+      const target = validViews.includes(viewName) ? viewName : 'home';
+      currentView = target;
+
+      // 切換顯示對應視圖
+      validViews.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === target) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      // 更新網址 Hash（不觸發頁面重新載入）
+      if (window.location.hash !== `#${target}`) {
+        history.pushState(null, '', `#${target}`);
+      }
+
+      // 捲動回頂部，提供乾淨的分頁切換體驗
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 點擊導覽列「關於果真」或「果真菜單」：若在首頁則平滑捲動至預覽區，若在其他分頁則切換至該分頁
+    function handleNavAction(targetPage) {
+      if (currentView === 'home') {
+        const sectionId = targetPage === 'about' ? 'about-preview' : 'menu-preview';
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      navigateTo(targetPage);
+    }
+
+    // 點擊「小編每日推薦」或「聯絡方式」：確保切回首頁並捲動至指定區塊
+    function scrollToHomeSection(sectionId) {
+      if (currentView !== 'home') {
+        navigateTo('home');
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 手機版選單開關
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconHam = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        iconHam.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        iconHam.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. 小編每日推薦：情境切換與今日抽籤機
+    // ---------------------------------------------------------
+    function switchScenario(key) {
+      // 更新按鈕樣式與無障礙屬性
+      document.querySelectorAll('.scenario-tab').forEach(btn => {
+        const isSelected = btn.id === `tab-${key}`;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          btn.className = 'scenario-tab px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-washi-olive text-white';
+        } else {
+          btn.className = 'scenario-tab px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive';
+        }
+      });
+
+      // 渲染 3 張情境推薦卡片
+      const container = document.getElementById('scenario-cards');
+      const items = SCENARIO_DATA[key] || SCENARIO_DATA.sport;
+
+      container.innerHTML = items.map(item => `
+        <div class="rounded-2xl bg-white border border-washi-border p-6 flex flex-col justify-between space-y-4 shadow-2xs hover:border-washi-olive/60 transition-colors fade-in">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-washi-sand text-washi-olive text-xs font-medium">
+              ${item.tag}
+            </span>
+            <div class="flex items-baseline justify-between gap-2 pt-1">
+              <h3 class="font-serif text-lg font-bold text-washi-ink">${item.name}</h3>
+              <span class="text-xs font-medium text-washi-olive shrink-0">${item.price}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
+              ${item.reason}
+            </p>
+          </div>
+          <div class="pt-2 border-t border-washi-border/60 flex justify-end">
+            <button type="button" onclick="navigateTo('menu')" class="text-xs font-medium text-washi-olive hover:underline cursor-pointer">
+              查看完整菜單 →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 今日抽籤機：從全品項隨機抽選並附上日系暖心小語
+    const FORTUNE_NOTES = [
+      '【大吉・果香滿盈】今天的你適合來點自然果甜，把忙碌的節奏放慢半拍。',
+      '【吉・元氣補給】現點現打的新鮮維他命，為接下來的課程與工作注入滿滿動力！',
+      '【中吉・純粹日常】簡單一杯真材實料，就是傍晚神農路上最剛好的小確幸。',
+      '【大吉・清爽順心】喝一口新鮮現榨的甘甜，把今天的煩惱通通隨風吹散吧。'
+    ];
+
+    function drawDailyJuice() {
+      const box = document.getElementById('omikuji-box');
+      const resultEl = document.getElementById('omikuji-result');
+
+      // 觸發微幅搖籤動畫
+      box.classList.remove('shake-card');
+      void box.offsetWidth;
+      box.classList.add('shake-card');
+
+      const randomDrink = MENU_DATA[Math.floor(Math.random() * MENU_DATA.length)];
+      const randomNote = FORTUNE_NOTES[Math.floor(Math.random() * FORTUNE_NOTES.length)];
+
+      resultEl.innerHTML = `
+        <div class="space-y-2 fade-in">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-washi-sand text-washi-olive text-xs font-medium">${randomDrink.category}</span>
+            ${randomDrink.hot ? '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs">可做熱飲</span>' : ''}
+            ${randomDrink.seasonal ? '<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-xs">季節限定</span>' : ''}
+          </div>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-washi-ink">
+            ${randomDrink.name}
+            <span class="text-sm font-sans font-medium text-washi-olive ml-1.5">${randomDrink.price}</span>
+          </p>
+          <p class="text-xs sm:text-sm text-washi-muted max-w-md mx-auto leading-relaxed">
+            ${randomDrink.desc}
+          </p>
+          <p class="text-xs font-serif text-washi-olive pt-1">
+            ${randomNote}
+          </p>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 5. 完整菜單分頁：分類篩選與搜尋渲染
+    // ---------------------------------------------------------
+    function filterMenu(category) {
+      currentCategory = category;
+
+      document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-cat') === category;
+        if (isMatch) {
+          btn.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-olive text-white cursor-pointer transition-colors';
+        } else {
+          btn.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-washi-sand text-washi-ink border border-washi-border hover:border-washi-olive cursor-pointer transition-colors';
+        }
+      });
+
+      renderMenuGrid();
+    }
+
+    function resetMenuFilters() {
+      document.getElementById('menu-search-input').value = '';
+      filterMenu('all');
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-items-grid');
+      const emptyState = document.getElementById('menu-empty-state');
+      const keyword = (document.getElementById('menu-search-input').value || '').trim().toLowerCase();
+
+      const filtered = MENU_DATA.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchKw = !keyword ||
+          item.name.toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword);
+        return matchCat && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => `
+        <article class="rounded-2xl bg-white border border-washi-border p-5 sm:p-6 flex flex-col justify-between space-y-3 shadow-2xs hover:border-washi-olive/60 transition-colors">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-washi-sand text-washi-olive">
+                ${item.category}
+              </span>
+              <div class="flex items-center gap-1.5">
+                ${item.hot ? '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">可熱飲</span>' : ''}
+                ${item.seasonal ? '<span class="text-[11px] px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200/80">季節限定</span>' : ''}
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2 pt-0.5">
+              <h2 class="font-serif text-lg font-bold text-washi-ink">
+                ${item.name}
+              </h2>
+              <span class="text-sm font-bold text-washi-olive shrink-0">
+                ${item.price}
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
+              ${item.desc}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 6. 頁面初始化與瀏覽器上一頁/下一頁支援
+    // ---------------------------------------------------------
+    function syncViewFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'about' || hash === 'menu') {
+        navigateTo(hash);
+      } else {
+        navigateTo('home');
+      }
+    }
+
+    window.addEventListener('popstate', syncViewFromHash);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      switchScenario('sport');
+      renderMenuGrid();
+      syncViewFromHash();
+    });
+  </script>
+</body>
+</html>
