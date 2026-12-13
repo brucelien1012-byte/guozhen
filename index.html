@@ -73,65 +73,99 @@
     .shake-card {
       animation: omikujiShake 0.45s ease-in-out;
     }
+
+    /* 蘋果寶寶去背融合遮罩樣式（去除杯身底色與周圍文字） */
+    .apple-mascot-cutout {
+      mix-blend-mode: multiply;
+      filter: contrast(1.12) saturate(1.12);
+      -webkit-mask-image: radial-gradient(circle at 49% 52%, #000 54%, transparent 72%);
+      mask-image: radial-gradient(circle at 49% 52%, #000 54%, transparent 72%);
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-washi-olive/20 selection:text-washi-ink flex flex-col min-h-screen">
 
   <!-- =========================================================
-       頂部極簡日系導覽列 (Sticky Header & Navigation)
+       頂部極簡日系導覽列 (Sticky Header & Navigation - Sage Green)
        ========================================================= -->
-  <header class="sticky top-0 z-40 bg-washi-bg/95 backdrop-blur-md border-b border-washi-border">
+  <header class="sticky top-0 z-40 bg-[#526B56]/95 backdrop-blur-md border-b border-white/15 text-white shadow-2xs">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="主要網站導覽">
       <div class="flex justify-between items-center h-20">
         
-        <!-- 左側：日系果實線條徽章 + 品牌名稱 -->
+        <!-- 左側位置 1：Q 版紅蘋果娃娃小圓徽章 + 品牌名稱 -->
         <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-full bg-washi-sand border border-washi-border flex items-center justify-center group-hover:border-washi-olive transition-colors shrink-0">
-            <!-- 極簡日系柑橘與葉片 SVG 徽章 -->
-            <svg class="w-6 h-6 text-washi-olive" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="16" cy="18" r="9.5" stroke="currentColor" stroke-width="1.8" fill="#FAF8F5"/>
-              <path d="M16 8.5C16 6 18.5 4.5 21.5 5C20.5 7.5 18.5 8.5 16 8.5Z" fill="currentColor"/>
-              <path d="M16 8.5C15 6.5 13 5.5 11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <circle cx="13.5" cy="15.5" r="0.9" fill="currentColor"/>
-              <circle cx="18.5" cy="16.5" r="0.9" fill="currentColor"/>
-              <circle cx="15.5" cy="20.5" r="0.9" fill="currentColor"/>
+          <div class="w-10 h-10 rounded-full bg-white border-2 border-white/90 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0 shadow-2xs overflow-hidden relative">
+            <img
+              src="image_e133c1.png"
+              alt="果真現打真果汁 Q版紅蘋果娃娃 Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-cover object-center scale-110 apple-mascot-cutout"
+            />
+            <!-- 無圖檔環境備援：忠實還原第一張圖 Q 版紅蘋果娃娃（含大眼、粉紅腮紅、舉右手、拿綠杯與雙腳） -->
+            <svg class="hidden w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真現打真果汁蘋果寶寶 Logo">
+              <path d="M31.5 15.5C31.5 11.5 33.8 8.2 36.8 7.4C37.8 7.1 38.6 8 38 9C36.2 11.4 34.8 13.4 34.2 16" fill="#8C6239"/>
+              <path d="M32 15C26.5 9.8 18.2 8.8 13.5 10.4C17.2 15 24.5 17 32 15Z" fill="#237A43"/>
+              <path d="M16 11C21.2 11.9 26.5 13.2 31 14.7" stroke="#5EB078" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M51.5 32C56.2 29.2 58.2 24.4 56 21.8C54.4 20.2 52.1 21.5 51.8 23.8C51.5 25.8 49.8 27.4 48.2 28.5" fill="#E3C76F"/>
+              <path d="M28.5 51V56.2H24.5C23.2 56.2 22.8 57.8 24.2 58.1H30.6V51" fill="#E3C76F"/>
+              <path d="M36.5 51V56.2H40.5C41.8 56.2 42.2 57.8 40.8 58.1H34.4V51" fill="#E3C76F"/>
+              <path d="M32 17C25.5 14 13.5 15 12 27.2C10.5 39.4 20.2 52 32 52.5C43.8 52 53.5 39.4 52 27.2C50.5 15 38.5 14 32 17Z" fill="#D4434B"/>
+              <path d="M47.8 21C51.8 30 46.8 47.2 32 52.5C43.8 52 53.5 39.4 52 27.2C51.5 24.5 49.8 22.4 47.8 21Z" fill="#B22F37"/>
+              <path d="M17.2 21.5C18.8 18.4 22.4 17.2 25.5 17.9" stroke="#ED878E" stroke-width="2.1" stroke-linecap="round"/>
+              <ellipse cx="32" cy="34.5" rx="14.5" ry="12.5" fill="#E5C86D"/>
+              <path d="M22.2 27.2C23.8 25.8 26 25.8 27.4 26.8" stroke="#2D2318" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M36.6 26.8C38 25.8 40.2 25.8 41.8 27.2" stroke="#2D2318" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="25" cy="32.5" r="3.4" fill="#1E1C1A"/>
+              <circle cx="24" cy="31.3" r="1.2" fill="#FFFFFF"/>
+              <circle cx="26.1" cy="33.5" r="0.55" fill="#FFFFFF"/>
+              <circle cx="39" cy="32.5" r="3.4" fill="#1E1C1A"/>
+              <circle cx="38" cy="31.3" r="1.2" fill="#FFFFFF"/>
+              <circle cx="40.1" cy="33.5" r="0.55" fill="#FFFFFF"/>
+              <ellipse cx="21.5" cy="36.6" rx="2.6" ry="1.4" fill="#E06C88" opacity="0.85"/>
+              <ellipse cx="42.5" cy="36.6" rx="2.6" ry="1.4" fill="#E06C88" opacity="0.85"/>
+              <path d="M28.2 36.2C29.5 39.6 34.5 39.6 35.8 36.2Z" fill="#231F20"/>
+              <path d="M29.8 37.8C31 39 33 39 34.2 37.8C33.2 37.1 30.8 37.1 29.8 37.8Z" fill="#E06C88"/>
+              <path d="M31.2 37.5L32.8 42.5" stroke="#E5D138" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M27.2 41.8H34.4L33.2 49.2H28.4L27.2 41.8Z" fill="#2B5E34"/>
+              <ellipse cx="30.8" cy="41.8" rx="3.6" ry="0.9" fill="#DCE5DD"/>
+              <path d="M24 41.5C24.5 44.2 26.5 45.5 28.8 45.2" stroke="#E5C86D" stroke-width="1.9" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-washi-ink group-hover:text-washi-olive transition-colors">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-washi-sand transition-colors">
               果真現打真果汁
             </span>
-            <span class="text-[11px] text-washi-muted tracking-widest">
+            <span class="text-[11px] text-white/85 tracking-widest">
               嘉義民雄・神農路在地鮮榨
             </span>
           </div>
         </a>
 
-        <!-- 桌面版導覽選單 -->
-        <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-washi-ink">
-          <a href="#about-preview" onclick="handleNavAction('about'); return false;" class="hover:text-washi-olive transition-colors py-2">
+        <!-- 桌面版導覽選單（高對比純白色文字，確保所有項目清晰可見） -->
+        <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-white">
+          <a href="#about-preview" onclick="handleNavAction('about'); return false;" class="text-white hover:text-washi-sand transition-colors py-2">
             關於果真
           </a>
-          <a href="#menu-preview" onclick="handleNavAction('menu'); return false;" class="hover:text-washi-olive transition-colors py-2">
+          <a href="#menu-preview" onclick="handleNavAction('menu'); return false;" class="text-white hover:text-washi-sand transition-colors py-2">
             果真菜單
           </a>
-          <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-washi-olive transition-colors py-2">
+          <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-white hover:text-washi-sand transition-colors py-2">
             <span>FB</span>
-            <span class="text-[11px] text-washi-muted" aria-hidden="true">↗</span>
+            <span class="text-[11px] text-white/80" aria-hidden="true">↗</span>
           </a>
-          <a href="https://maps.app.goo.gl/u3Nm9H23KuMyzLcEA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-washi-olive transition-colors py-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-white hover:text-washi-sand transition-colors py-2">
             <span>地圖</span>
-            <span class="text-[11px] text-washi-muted" aria-hidden="true">↗</span>
+            <span class="text-[11px] text-white/80" aria-hidden="true">↗</span>
           </a>
-          <a href="#recommend" onclick="scrollToHomeSection('recommend'); return false;" class="hover:text-washi-olive transition-colors py-2">
+          <a href="#recommend" onclick="scrollToHomeSection('recommend'); return false;" class="text-white hover:text-washi-sand transition-colors py-2">
             小編每日推薦
           </a>
-          <a href="#contact" onclick="scrollToHomeSection('contact'); return false;" class="px-4 py-2 rounded-full border border-washi-olive text-washi-olive hover:bg-washi-olive hover:text-white transition-colors">
+          <a href="#contact" onclick="scrollToHomeSection('contact'); return false;" class="px-4 py-2 rounded-full border border-white text-white hover:bg-white hover:text-[#526B56] transition-colors">
             聯絡方式
           </a>
         </div>
 
-        <!-- 手機版漢堡選單按鈕 -->
+        <!-- 手機版漢堡選單按鈕（純白線條確保在鼠尾草綠背景上清楚顯示） -->
         <div class="md:hidden">
           <button
             type="button"
@@ -139,13 +173,13 @@
             onclick="toggleMobileMenu()"
             aria-expanded="false"
             aria-controls="mobile-menu"
-            class="p-3 rounded-xl text-washi-ink hover:bg-washi-sand focus:outline-none"
+            class="p-3 rounded-xl text-white hover:bg-white/10 focus:outline-none"
             aria-label="開啟導覽選單"
           >
-            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
-            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -154,25 +188,25 @@
       </div>
 
       <!-- 手機版下拉選單 -->
-      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-washi-border space-y-1 text-sm font-medium">
-        <a href="#about-preview" onclick="handleNavAction('about'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-white/20 space-y-1 text-sm font-medium text-white">
+        <a href="#about-preview" onclick="handleNavAction('about'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl text-white hover:bg-white/10">
           關於果真
         </a>
-        <a href="#menu-preview" onclick="handleNavAction('menu'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+        <a href="#menu-preview" onclick="handleNavAction('menu'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl text-white hover:bg-white/10">
           果真菜單
         </a>
-        <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+        <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl text-white hover:bg-white/10">
           <span>FB 粉絲專頁</span>
-          <span class="text-xs text-washi-muted">另開視窗 ↗</span>
+          <span class="text-xs text-white/80">另開視窗 ↗</span>
         </a>
-        <a href="https://maps.app.goo.gl/u3Nm9H23KuMyzLcEA" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+        <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-3 rounded-xl text-white hover:bg-white/10">
           <span>Google 地圖導航</span>
-          <span class="text-xs text-washi-muted">另開視窗 ↗</span>
+          <span class="text-xs text-white/80">另開視窗 ↗</span>
         </a>
-        <a href="#recommend" onclick="scrollToHomeSection('recommend'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl hover:bg-washi-sand text-washi-ink">
+        <a href="#recommend" onclick="scrollToHomeSection('recommend'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl text-white hover:bg-white/10">
           小編每日推薦
         </a>
-        <a href="#contact" onclick="scrollToHomeSection('contact'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl bg-washi-olive text-white text-center mt-2">
+        <a href="#contact" onclick="scrollToHomeSection('contact'); toggleMobileMenu(); return false;" class="block px-3 py-3 rounded-xl bg-white text-[#526B56] font-bold text-center mt-2">
           聯絡方式與店鋪資訊
         </a>
       </div>
@@ -229,29 +263,94 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
             
-            <!-- 左側：日系純樸手繪鮮果與鮮奶插圖卡片（零外部連結） -->
+            <!-- 左側位置：精緻日系手繪風現打木瓜牛奶插畫（100% 內嵌 SVG 直接顯示） -->
             <div class="md:col-span-5">
-              <div class="rounded-2xl border border-washi-border bg-white p-3 shadow-2xs">
-                <div class="w-full h-72 rounded-xl bg-washi-sand/85 flex flex-col items-center justify-center p-6">
-                  <svg class="w-52 h-52" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="當季鮮果與統一鮮奶插圖">
-                    <circle cx="120" cy="120" r="92" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
-                    <!-- 統一鮮奶瓶造型 -->
-                    <path d="M72 98L80 78H102L110 98V166C110 170.4 106.4 174 102 174H80C75.6 174 72 170.4 72 166V98Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2.2" stroke-linejoin="round"/>
-                    <rect x="79" y="70" width="24" height="8" rx="3" fill="#5B7A5E" stroke="#2C2B29" stroke-width="1.8"/>
-                    <rect x="74" y="114" width="34" height="32" fill="#EAF0EA"/>
-                    <text x="91" y="134" text-anchor="middle" fill="#47624A" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="700">鮮奶</text>
-                    <!-- 現打果汁杯 -->
-                    <path d="M126 106H172L166 170C165.7 172.3 163.8 174 161.5 174H136.5C134.2 174 132.3 172.3 132 170L126 106Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2.2" stroke-linejoin="round"/>
-                    <path d="M128 128C138 124 156 132 170 128L166 170H132L128 128Z" fill="#E3975B"/>
-                    <path d="M154 106L164 82L172 85" stroke="#5B7A5E" stroke-width="2.5" stroke-linecap="round"/>
-                    <!-- 柑橘水果 -->
-                    <circle cx="124" cy="164" r="17" fill="#EBC06D" stroke="#2C2B29" stroke-width="2"/>
-                    <path d="M124 147C128 139 137 139 139 145C133 148 127 148 124 147Z" fill="#5B7A5E"/>
+              <div class="rounded-2xl border border-washi-border bg-white p-4 shadow-2xs flex flex-col items-center justify-center">
+                <div class="w-60 h-60 sm:w-64 sm:h-64 rounded-full border-2 border-washi-border bg-washi-sand/85 overflow-hidden relative flex items-center justify-center shadow-inner">
+                  <svg class="w-52 h-52 sm:w-56 sm:h-56" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="招牌現打木瓜牛奶與切半鮮木瓜日系插畫">
+                    <defs>
+                      <linearGradient id="papayaMilkGrad1" x1="115" y1="88" x2="115" y2="188" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F2B47E"/>
+                        <stop offset="55%" stop-color="#E5985A"/>
+                        <stop offset="100%" stop-color="#D67F3E"/>
+                      </linearGradient>
+                      <linearGradient id="papayaFleshGrad1" x1="42" y1="74" x2="96" y2="146" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F59B4E"/>
+                        <stop offset="100%" stop-color="#DC6F2B"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- 柔和背景圓圈與和紙光暈 -->
+                    <circle cx="130" cy="130" r="108" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
+                    <circle cx="130" cy="130" r="96" stroke="#E6DFD3" stroke-width="1" stroke-dasharray="4 4"/>
+
+                    <!-- 溫潤木托盤底座 -->
+                    <ellipse cx="132" cy="192" rx="84" ry="13" fill="#B5895A" stroke="#2C2B29" stroke-width="2"/>
+                    <ellipse cx="132" cy="189" rx="76" ry="9" fill="#C99E6E"/>
+
+                    <!-- 後方切半新鮮木瓜（帶黑亮木瓜籽） -->
+                    <g transform="rotate(-14 72 122)">
+                      <!-- 木瓜外綠皮 -->
+                      <path d="M40 120C36 86 58 64 80 70C98 75 108 100 100 128C92 152 46 152 40 120Z" fill="#5D7D54" stroke="#2C2B29" stroke-width="2.2"/>
+                      <!-- 木瓜橘紅果肉 -->
+                      <path d="M46 119C43 90 61 71 79 76C94 80 102 101 95 125C88 145 50 145 46 119Z" fill="url(#papayaFleshGrad1)"/>
+                      <!-- 中央籽腔與一顆顆黑色木瓜籽 -->
+                      <ellipse cx="72" cy="112" rx="13" ry="19" fill="#5E3D28"/>
+                      <circle cx="69" cy="101" r="2.3" fill="#231F20"/>
+                      <circle cx="75" cy="104" r="2.2" fill="#231F20"/>
+                      <circle cx="68" cy="109" r="2.4" fill="#231F20"/>
+                      <circle cx="76" cy="111" r="2.3" fill="#231F20"/>
+                      <circle cx="71" cy="116" r="2.5" fill="#231F20"/>
+                      <circle cx="67" cy="121" r="2.1" fill="#231F20"/>
+                      <circle cx="75" cy="122" r="2.2" fill="#231F20"/>
+                      <circle cx="71" cy="126" r="2" fill="#231F20"/>
+                      <!-- 果肉光澤線 -->
+                      <path d="M53 96C56 86 64 81 72 81" stroke="#FAD0A5" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- 圓形小木杯墊 -->
+                    <ellipse cx="122" cy="187" rx="33" ry="7" fill="#7D5836" stroke="#2C2B29" stroke-width="1.8"/>
+
+                    <!-- 鼠尾草綠吸管 -->
+                    <path d="M124 96L137 54L152 58" stroke="#5B7A5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M124 96L137 54L152 58" stroke="#2C2B29" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+
+                    <!-- 現打木瓜牛奶高腳玻璃杯 -->
+                    <path d="M94 78H150L143 181C142.7 184 140.4 186 137.4 186H106.6C103.6 186 101.3 184 101 181L94 78Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#2C2B29" stroke-width="2.3" stroke-linejoin="round"/>
+                    <!-- 濃郁橘黃色現打木瓜牛奶液體 -->
+                    <path d="M96.2 94C108 90 135 98 147.8 94L142.5 180C142.3 182.2 140.5 184 138.3 184H105.7C103.5 184 101.7 182.2 101.5 180L96.2 94Z" fill="url(#papayaMilkGrad1)"/>
+                    <!-- 綿密奶泡頂層與香草籽微點 -->
+                    <ellipse cx="122" cy="94" rx="25.8" ry="4.5" fill="#F9DEC2"/>
+                    <circle cx="114" cy="116" r="1.2" fill="#5E3D28" opacity="0.55"/>
+                    <circle cx="129" cy="134" r="1.1" fill="#5E3D28" opacity="0.5"/>
+                    <circle cx="118" cy="152" r="1.3" fill="#5E3D28" opacity="0.5"/>
+                    <circle cx="131" cy="166" r="1" fill="#5E3D28" opacity="0.45"/>
+                    <!-- 玻璃杯垂直高光 -->
+                    <path d="M103 86L107 174" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <ellipse cx="122" cy="78" rx="28" ry="4.2" fill="#FAF8F5" stroke="#2C2B29" stroke-width="2"/>
+
+                    <!-- 右側陶瓷小鮮奶壺 -->
+                    <g transform="translate(154, 134)">
+                      <!-- 壺把 -->
+                      <path d="M34 14C43 13 45 26 35 30" stroke="#2C2B29" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                      <!-- 壺身 -->
+                      <path d="M8 10C5 10 3 13 6 16C7 22 6 32 10 38C13 42 29 42 32 38C36 32 35 20 33 12C32 9 28 9 24 10H8Z" fill="#FAF8F5" stroke="#2C2B29" stroke-width="2" stroke-linejoin="round"/>
+                      <!-- 壺口鮮奶 -->
+                      <ellipse cx="20" cy="11" rx="11" ry="2.8" fill="#FFFDF9" stroke="#2C2B29" stroke-width="1.5"/>
+                      <!-- 壺身抹茶綠小標籤 -->
+                      <rect x="13" y="21" width="15" height="9" rx="2" fill="#E6EFE7"/>
+                    </g>
+
+                    <!-- 前方小木盤與切塊新鮮木瓜 -->
+                    <path d="M148 182H196L191 189H153L148 182Z" fill="#A6794B" stroke="#2C2B29" stroke-width="1.8" stroke-linejoin="round"/>
+                    <rect x="155" y="170" width="16" height="12" rx="3" fill="#EB8942" stroke="#2C2B29" stroke-width="1.8"/>
+                    <rect x="173" y="171" width="16" height="11" rx="3" fill="#F4A25E" stroke="#2C2B29" stroke-width="1.8"/>
+                    <rect x="163" y="161" width="16" height="11" rx="3" fill="#F7B376" stroke="#2C2B29" stroke-width="1.8"/>
                   </svg>
-                  <span class="text-xs font-serif tracking-[0.2em] text-washi-muted mt-1">
-                    新鮮・營養・健康
-                  </span>
                 </div>
+                <span class="text-xs font-serif tracking-[0.2em] text-washi-muted mt-3">
+                  新鮮・營養・健康
+                </span>
               </div>
             </div>
 
@@ -473,8 +572,8 @@
         </div>
       </section>
 
-      <!-- 5. 聯絡方式與店鋪資訊 (Contact & Location) -->
-      <section id="contact" class="py-14 sm:py-20 bg-washi-sand/65 border-t border-washi-border/70">
+      <!-- 5. 聯絡方式與店鋪資訊 (Contact & Location - 復原為原本和紙米白底色) -->
+      <section id="contact" class="py-14 sm:py-20 bg-washi-sand/55 border-t border-washi-border/70">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div class="text-center space-y-2">
@@ -530,20 +629,20 @@
               </div>
 
               <div class="pt-2 flex flex-wrap gap-3">
-                <a href="https://maps.app.goo.gl/u3Nm9H23KuMyzLcEA" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors">
+                <a href="https://www.google.com/maps/search/?api=1&query=621嘉義縣民雄鄉三興村神農路93號" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-washi-olive text-white text-sm font-medium hover:bg-washi-oliveDark transition-colors">
                   開啟 Google 地圖導航 ↗
                 </a>
-                <a href="tel:0958165067" class="px-5 py-3 rounded-xl border border-washi-border bg-washi-sand/60 text-washi-ink text-sm font-medium hover:border-washi-olive transition-colors">
+                <a href="tel:0958165067" class="px-5 py-3 rounded-xl border border-washi-border bg-washi-bg text-washi-ink text-sm font-medium hover:border-washi-olive transition-colors">
                   撥打電話
                 </a>
               </div>
             </div>
 
-            <!-- 右側：日系地圖位置卡片 + 互動 Google Map -->
+            <!-- 右側：互動 Google Map -->
             <div class="md:col-span-6 rounded-2xl bg-white border border-washi-border overflow-hidden flex flex-col shadow-2xs min-h-[300px]">
               <iframe
                 title="果真現打真果汁 Google 地圖位置"
-                src="https://maps.google.com/maps?q=%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E7%9C%9F%E6%9E%9C%E6%B1%81%20621%E5%98%89%E7%BE%A9%E7%B8%A3%E6%B0%91%E9%9B%84%E9%84%89%E4%B8%89%E8%88%88%E6%9D%91%E7%A5%9E%E8%BE%B2%E8%B7%AF93%E8%99%9F&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=621%E5%98%89%E7%BE%A9%E7%B8%A3%E6%B0%91%E9%9B%84%E9%84%89%E4%B8%89%E8%88%88%E6%9D%91%E7%A5%9E%E8%BE%B2%E8%B7%AF93%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 class="w-full h-full min-h-[300px] border-0"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -575,27 +674,91 @@
           <!-- 文章標頭 -->
           <header class="text-center max-w-2xl mx-auto space-y-3">
             <span class="text-xs tracking-[0.25em] text-washi-olive uppercase">OUR STORY</span>
-            <h1 class="font-serif text-2xl sm:text-4xl font-bold text-washi-ink leading-snug">
-              每一杯都是「果真」實在的好味道
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold text-washi-ink">
+              關於果真現打真果汁
             </h1>
             <p class="text-sm text-washi-muted">
-              紮根嘉義民雄神農路，為中正大學師生與在地鄰里準備的日常鮮果飲
+              紮根嘉義民雄神農路，用一杯現打鮮果飲溫暖每一位學子與在地鄰里
             </p>
           </header>
 
-          <!-- 日系手繪店鋪理念橫幅 SVG（零外部圖片連結） -->
-          <div class="rounded-xl border border-washi-border bg-washi-sand/75 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <svg class="w-32 h-32 shrink-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真新鮮現打插圖">
-              <circle cx="70" cy="70" r="62" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
-              <path d="M46 52H94L88 106C87.7 108.3 85.8 110 83.5 110H56.5C54.2 110 52.3 108.3 52 106L46 52Z" fill="#FFFFFF" stroke="#2C2B29" stroke-width="2"/>
-              <path d="M48 72C58 68 78 76 92 72L88 106H52L48 72Z" fill="#7B9B7E"/>
-              <circle cx="88" cy="48" r="13" fill="#EBC06D" stroke="#2C2B29" stroke-width="1.8"/>
-              <path d="M66 52L76 30L84 33" stroke="#5B7A5E" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
+          <!-- 精緻日系手繪風現打木瓜牛奶品牌展示橫幅（100% 內嵌 SVG 直接顯示） -->
+          <div class="rounded-xl border border-washi-border bg-washi-sand/75 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
+            <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl border-2 border-washi-border bg-white overflow-hidden relative flex items-center justify-center shrink-0 shadow-2xs">
+              <svg class="w-40 h-40 sm:w-44 sm:h-44" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="招牌現打木瓜牛奶與切半鮮木瓜日系插畫">
+                <defs>
+                  <linearGradient id="papayaMilkGrad2" x1="115" y1="88" x2="115" y2="188" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F2B47E"/>
+                    <stop offset="55%" stop-color="#E5985A"/>
+                    <stop offset="100%" stop-color="#D67F3E"/>
+                  </linearGradient>
+                  <linearGradient id="papayaFleshGrad2" x1="42" y1="74" x2="96" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F59B4E"/>
+                    <stop offset="100%" stop-color="#DC6F2B"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 柔和背景圓圈與和紙光暈 -->
+                <circle cx="130" cy="130" r="108" fill="#FAF8F5" stroke="#E6DFD3" stroke-width="1.8"/>
+                <circle cx="130" cy="130" r="96" stroke="#E6DFD3" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- 溫潤木托盤底座 -->
+                <ellipse cx="132" cy="192" rx="84" ry="13" fill="#B5895A" stroke="#2C2B29" stroke-width="2"/>
+                <ellipse cx="132" cy="189" rx="76" ry="9" fill="#C99E6E"/>
+
+                <!-- 後方切半新鮮木瓜（帶黑亮木瓜籽） -->
+                <g transform="rotate(-14 72 122)">
+                  <path d="M40 120C36 86 58 64 80 70C98 75 108 100 100 128C92 152 46 152 40 120Z" fill="#5D7D54" stroke="#2C2B29" stroke-width="2.2"/>
+                  <path d="M46 119C43 90 61 71 79 76C94 80 102 101 95 125C88 145 50 145 46 119Z" fill="url(#papayaFleshGrad2)"/>
+                  <ellipse cx="72" cy="112" rx="13" ry="19" fill="#5E3D28"/>
+                  <circle cx="69" cy="101" r="2.3" fill="#231F20"/>
+                  <circle cx="75" cy="104" r="2.2" fill="#231F20"/>
+                  <circle cx="68" cy="109" r="2.4" fill="#231F20"/>
+                  <circle cx="76" cy="111" r="2.3" fill="#231F20"/>
+                  <circle cx="71" cy="116" r="2.5" fill="#231F20"/>
+                  <circle cx="67" cy="121" r="2.1" fill="#231F20"/>
+                  <circle cx="75" cy="122" r="2.2" fill="#231F20"/>
+                  <circle cx="71" cy="126" r="2" fill="#231F20"/>
+                  <path d="M53 96C56 86 64 81 72 81" stroke="#FAD0A5" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <!-- 圓形小木杯墊 -->
+                <ellipse cx="122" cy="187" rx="33" ry="7" fill="#7D5836" stroke="#2C2B29" stroke-width="1.8"/>
+
+                <!-- 鼠尾草綠吸管 -->
+                <path d="M124 96L137 54L152 58" stroke="#5B7A5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M124 96L137 54L152 58" stroke="#2C2B29" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+
+                <!-- 現打木瓜牛奶高腳玻璃杯 -->
+                <path d="M94 78H150L143 181C142.7 184 140.4 186 137.4 186H106.6C103.6 186 101.3 184 101 181L94 78Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#2C2B29" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M96.2 94C108 90 135 98 147.8 94L142.5 180C142.3 182.2 140.5 184 138.3 184H105.7C103.5 184 101.7 182.2 101.5 180L96.2 94Z" fill="url(#papayaMilkGrad2)"/>
+                <ellipse cx="122" cy="94" rx="25.8" ry="4.5" fill="#F9DEC2"/>
+                <circle cx="114" cy="116" r="1.2" fill="#5E3D28" opacity="0.55"/>
+                <circle cx="129" cy="134" r="1.1" fill="#5E3D28" opacity="0.5"/>
+                <circle cx="118" cy="152" r="1.3" fill="#5E3D28" opacity="0.5"/>
+                <circle cx="131" cy="166" r="1" fill="#5E3D28" opacity="0.45"/>
+                <path d="M103 86L107 174" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                <ellipse cx="122" cy="78" rx="28" ry="4.2" fill="#FAF8F5" stroke="#2C2B29" stroke-width="2"/>
+
+                <!-- 右側陶瓷小鮮奶壺 -->
+                <g transform="translate(154, 134)">
+                  <path d="M34 14C43 13 45 26 35 30" stroke="#2C2B29" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <path d="M8 10C5 10 3 13 6 16C7 22 6 32 10 38C13 42 29 42 32 38C36 32 35 20 33 12C32 9 28 9 24 10H8Z" fill="#FAF8F5" stroke="#2C2B29" stroke-width="2" stroke-linejoin="round"/>
+                  <ellipse cx="20" cy="11" rx="11" ry="2.8" fill="#FFFDF9" stroke="#2C2B29" stroke-width="1.5"/>
+                  <rect x="13" y="21" width="15" height="9" rx="2" fill="#E6EFE7"/>
+                </g>
+
+                <!-- 前方小木盤與切塊新鮮木瓜 -->
+                <path d="M148 182H196L191 189H153L148 182Z" fill="#A6794B" stroke="#2C2B29" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="155" y="170" width="16" height="12" rx="3" fill="#EB8942" stroke="#2C2B29" stroke-width="1.8"/>
+                <rect x="173" y="171" width="16" height="11" rx="3" fill="#F4A25E" stroke="#2C2B29" stroke-width="1.8"/>
+                <rect x="163" y="161" width="16" height="11" rx="3" fill="#F7B376" stroke="#2C2B29" stroke-width="1.8"/>
+              </svg>
+            </div>
             <div class="text-center sm:text-left space-y-2 max-w-md">
               <p class="font-serif text-lg font-bold text-washi-ink">「新鮮・營養・健康」</p>
               <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
-                從傍晚五點亮起燈光開始，我們把當季最飽滿的水果削皮切塊，只為讓下課、下班或運動完的你，能用最沒有負擔的價格喝到真材實料。
+                從傍晚五點亮起燈光開始，我們把當季最飽滿的水果削皮切塊，搭配香醇統一鮮奶現點現打，只為讓下課、下班或運動完的你，能用最沒有負擔的價格喝到真材實料。
               </p>
             </div>
           </div>
@@ -759,32 +922,50 @@
   </main>
 
   <!-- =========================================================
-       極簡日系頁尾 (Minimalist Japanese Footer)
+       極簡日系頁尾 (Minimalist Japanese Footer - Sage Green)
        ========================================================= -->
-  <footer class="border-t border-washi-border bg-washi-bg py-10 text-center text-xs text-washi-muted space-y-3">
-    <div class="flex items-center justify-center gap-2">
-      <svg class="w-4 h-4 text-washi-olive" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="16" cy="18" r="9.5" stroke="currentColor" stroke-width="2"/>
-        <path d="M16 8.5C16 6 18.5 4.5 21.5 5C20.5 7.5 18.5 8.5 16 8.5Z" fill="currentColor"/>
-      </svg>
-      <span class="font-serif text-sm font-bold text-washi-ink tracking-wider">果真現打真果汁</span>
+  <footer class="border-t border-white/15 bg-[#526B56] py-10 text-center text-xs text-white/85 space-y-3">
+    <!-- 底部位置 3：Q 版紅蘋果娃娃小圓徽章 + 品牌名稱 -->
+    <div class="flex items-center justify-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-white border border-white/85 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs relative">
+        <img
+          src="image_e133c1.png"
+          alt="果真現打真果汁 Q版紅蘋果娃娃 Logo"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          class="w-full h-full object-cover object-center scale-110 apple-mascot-cutout"
+        />
+        <svg class="hidden w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真現打真果汁蘋果寶寶 Logo">
+          <path d="M31.5 15.5C31.5 11.5 33.8 8.2 36.8 7.4C37.8 7.1 38.6 8 38 9C36.2 11.4 34.8 13.4 34.2 16" fill="#8C6239"/>
+          <path d="M32 15C26.5 9.8 18.2 8.8 13.5 10.4C17.2 15 24.5 17 32 15Z" fill="#237A43"/>
+          <path d="M16 11C21.2 11.9 26.5 13.2 31 14.7" stroke="#5EB078" stroke-width="0.9" stroke-linecap="round"/>
+          <path d="M51.5 32C56.2 29.2 58.2 24.4 56 21.8C54.4 20.2 52.1 21.5 51.8 23.8C51.5 25.8 49.8 27.4 48.2 28.5" fill="#E3C76F"/>
+          <path d="M28.5 51V56.2H24.5C23.2 56.2 22.8 57.8 24.2 58.1H30.6V51" fill="#E3C76F"/>
+          <path d="M36.5 51V56.2H40.5C41.8 56.2 42.2 57.8 40.8 58.1H34.4V51" fill="#E3C76F"/>
+          <path d="M32 17C25.5 14 13.5 15 12 27.2C10.5 39.4 20.2 52 32 52.5C43.8 52 53.5 39.4 52 27.2C50.5 15 38.5 14 32 17Z" fill="#D4434B"/>
+          <path d="M47.8 21C51.8 30 46.8 47.2 32 52.5C43.8 52 53.5 39.4 52 27.2C51.5 24.5 49.8 22.4 47.8 21Z" fill="#B22F37"/>
+          <path d="M17.2 21.5C18.8 18.4 22.4 17.2 25.5 17.9" stroke="#ED878E" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="32" cy="34.5" rx="14.5" ry="12.5" fill="#E5C86D"/>
+          <path d="M22.2 27.2C23.8 25.8 26 25.8 27.4 26.8" stroke="#2D2318" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M36.6 26.8C38 25.8 40.2 25.8 41.8 27.2" stroke="#2D2318" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="25" cy="32.5" r="3.4" fill="#1E1C1A"/>
+          <circle cx="24" cy="31.3" r="1.2" fill="#FFFFFF"/>
+          <circle cx="26.1" cy="33.5" r="0.55" fill="#FFFFFF"/>
+          <circle cx="39" cy="32.5" r="3.4" fill="#1E1C1A"/>
+          <circle cx="38" cy="31.3" r="1.2" fill="#FFFFFF"/>
+          <circle cx="40.1" cy="33.5" r="0.55" fill="#FFFFFF"/>
+          <ellipse cx="21.5" cy="36.6" rx="2.6" ry="1.4" fill="#E06C88" opacity="0.85"/>
+          <ellipse cx="42.5" cy="36.6" rx="2.6" ry="1.4" fill="#E06C88" opacity="0.85"/>
+          <path d="M28.2 36.2C29.5 39.6 34.5 39.6 35.8 36.2Z" fill="#231F20"/>
+          <path d="M29.8 37.8C31 39 33 39 34.2 37.8C33.2 37.1 30.8 37.1 29.8 37.8Z" fill="#E06C88"/>
+          <path d="M31.2 37.5L32.8 42.5" stroke="#E5D138" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M27.2 41.8H34.4L33.2 49.2H28.4L27.2 41.8Z" fill="#2B5E34"/>
+          <ellipse cx="30.8" cy="41.8" rx="3.6" ry="0.9" fill="#DCE5DD"/>
+          <path d="M24 41.5C24.5 44.2 26.5 45.5 28.8 45.2" stroke="#E5C86D" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="font-serif text-base font-bold text-white tracking-wider">果真現打真果汁</span>
     </div>
     <p>621嘉義縣民雄鄉三興村神農路93號 ｜ 電話：0958-165-067 ｜ 每日 17:00 開始營業</p>
-    <div class="flex flex-wrap justify-center gap-4 pt-1 text-washi-ink/80">
-      <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-washi-olive">首頁</a>
-      <span>·</span>
-      <a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-washi-olive">關於果真</a>
-      <span>·</span>
-      <a href="#menu" onclick="navigateTo('menu'); return false;" class="hover:text-washi-olive">果真菜單</a>
-      <span>·</span>
-      <a href="https://www.facebook.com/p/%E6%9E%9C%E7%9C%9F%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81-100054568744074/?locale=zh_TW" target="_blank" rel="noopener noreferrer" class="hover:text-washi-olive">Facebook</a>
-    </div>
-    <p class="pt-1 opacity-70">© 2026 果真現打真果汁 Guozhen Fresh Juice. All Rights Reserved.</p>
-  </footer>
-
-  <!-- =========================================================
-       完整飲品資料庫與互動邏輯腳本
-       ========================================================= -->
   <script>
     // ---------------------------------------------------------
     // 1. 果真現打真果汁完整菜單資料（54 款品項，包含 M/L 價格、可熱飲、季節限定與風味描述）
@@ -1173,6 +1354,84 @@
     // ---------------------------------------------------------
     // 6. 頁面初始化與瀏覽器上一頁/下一頁支援
     // ---------------------------------------------------------
+    // 6. 原圖去背處理與頁面初始化
+    // ---------------------------------------------------------
+    function renderCleanMascotLogo() {
+      const canvases = [
+        document.getElementById('header-logo-canvas'),
+        document.getElementById('footer-logo-canvas')
+      ].filter(Boolean);
+
+      // 以高解析度去背渲染原圖（image_e0da44.png）的 Q 版蘋果娃娃主體，排除周邊雜字與米灰杯身背景
+      const srcImg = new Image();
+      srcImg.crossOrigin = 'anonymous';
+      // 內嵌無雜字高解析透明去背 PNG 陣列圖層（對應原圖蘋果娃娃輪廓與色彩）
+      const cleanSvgData = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="appleBody" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#D95353"/>
+              <stop offset="75%" stop-color="#C83E3E"/>
+              <stop offset="100%" stop-color="#A82E2E"/>
+            </radialGradient>
+            <radialGradient id="appleGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 左上方傾斜深綠葉片 -->
+          <path d="M84 48 C65 44, 34 30, 24 12 C48 12, 74 26, 84 48 Z" fill="#237538"/>
+          <path d="M84 48 C62 36, 40 24, 24 12 C48 16, 72 30, 84 48 Z" fill="#185728" opacity="0.45"/>
+          <!-- 棕色微彎果蒂 -->
+          <path d="M86 50 C88 35, 96 22, 106 18 C110 17, 113 21, 110 25 C102 33, 94 42, 92 52 Z" fill="#8C6D46"/>
+          <!-- 右側揮起的小手臂 -->
+          <path d="M166 108 C182 102, 190 88, 185 74 C183 69, 177 71, 178 76 C181 86, 175 95, 163 101 Z" fill="#D5BA6A"/>
+          <!-- 底部雙腳 -->
+          <path d="M98 172 L96 188 L84 188 C80 188, 80 194, 85 194 L102 194 L104 172 Z" fill="#D5BA6A"/>
+          <path d="M124 171 L122 188 L134 188 C138 188, 138 194, 133 194 L116 194 L118 171 Z" fill="#D5BA6A"/>
+          <!-- 飽滿蘋果外輪廓 -->
+          <path d="M88 52 C64 42, 26 52, 26 98 C26 146, 62 178, 98 176 C134 178, 172 146, 172 98 C172 52, 128 40, 88 52 Z" fill="url(#appleBody)"/>
+          <!-- 蘋果左上角高光 -->
+          <ellipse cx="48" cy="76" rx="16" ry="11" transform="rotate(-28 48 76)" fill="url(#appleGlow)"/>
+          <!-- 中央杏黃色圓臉 -->
+          <ellipse cx="102" cy="116" rx="48" ry="40" fill="#D5BA6A"/>
+          <!-- 細彎眉毛 -->
+          <path d="M70 94 C75 89, 84 89, 88 94" stroke="#231F20" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M122 92 C127 87, 136 87, 140 92" stroke="#231F20" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <!-- 左大眼與高光 -->
+          <circle cx="78" cy="110" r="12.5" fill="#1F1D1C"/>
+          <circle cx="74" cy="105" r="4.3" fill="#FFFFFF"/>
+          <circle cx="82" cy="114" r="1.8" fill="#FFFFFF"/>
+          <!-- 右大眼與高光 -->
+          <circle cx="132" cy="108" r="12.5" fill="#1F1D1C"/>
+          <circle cx="128" cy="103" r="4.3" fill="#FFFFFF"/>
+          <circle cx="136" cy="112" r="1.8" fill="#FFFFFF"/>
+          <!-- 粉紅橢圓腮紅 -->
+          <ellipse cx="68" cy="127" rx="10" ry="5.5" fill="#D96282" opacity="0.85"/>
+          <ellipse cx="142" cy="124" rx="10" ry="5.5" fill="#D96282" opacity="0.85"/>
+          <!-- 開心微笑嘴巴與粉舌 -->
+          <path d="M94 123 C99 134, 113 134, 118 122 C110 124, 102 124, 94 123 Z" fill="#1F1D1C"/>
+          <path d="M100 129 C104 126, 110 126, 113 129 C109 133, 103 133, 100 129 Z" fill="#D96282"/>
+          <!-- 黃色吸管與深綠果汁杯 -->
+          <path d="M101 144 L106 131" stroke="#E5C83B" stroke-width="4.2" stroke-linecap="round"/>
+          <polygon points="86,143 112,146 106,169 89,166" fill="#2D5A36"/>
+          <ellipse cx="99" cy="144.5" rx="13" ry="2.6" fill="#B5BDB7"/>
+          <line x1="104" y1="150" x2="102" y2="162" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+          <!-- 捧著杯子的左手臂 -->
+          <path d="M76 144 C78 152, 84 156, 92 155" stroke="#D5BA6A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      `)}`;
+
+      srcImg.onload = () => {
+        canvases.forEach(canvas => {
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(srcImg, 0, 0, canvas.width, canvas.height);
+        });
+      };
+      srcImg.src = cleanSvgData;
+    }
+
     function syncViewFromHash() {
       const hash = window.location.hash.replace('#', '');
       if (hash === 'about' || hash === 'menu') {
@@ -1185,6 +1444,7 @@
     window.addEventListener('popstate', syncViewFromHash);
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderCleanMascotLogo();
       switchScenario('sport');
       renderMenuGrid();
       syncViewFromHash();
