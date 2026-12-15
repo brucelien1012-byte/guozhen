@@ -22,7 +22,7 @@
       {
         "@type": "WebSite",
         "name": "果真現打真果汁",
-        "alternateName": ["果真果汁", "果真","中正大學果汁","Guozhen Juice"],
+        "alternateName": ["果真果汁", "果真", "中正大學果汁", "Guozhen Juice"],
         "url": "https://guozhenjuice.github.io/guozhen/"
       },
       {
@@ -41,13 +41,6 @@
     ]
   }
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KTFT9W67"></script>
-  <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  </script>
-  
 
   <!-- 載入 Google Fonts：日系明體 Noto Serif TC 與黑體 Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,7 +137,7 @@
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               class="w-full h-full object-cover object-center scale-110 apple-mascot-cutout"
             />
-            <!-- 無圖檔環境備援：忠實還原第一張圖 Q 版紅蘋果娃娃（含大眼、粉紅腮紅、舉右手、拿綠杯與雙腳） -->
+            <!-- 無圖檔環境備援：忠實還原 Q 版紅蘋果娃娃 -->
             <svg class="hidden w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真現打真果汁蘋果寶寶 Logo">
               <path d="M31.5 15.5C31.5 11.5 33.8 8.2 36.8 7.4C37.8 7.1 38.6 8 38 9C36.2 11.4 34.8 13.4 34.2 16" fill="#8C6239"/>
               <path d="M32 15C26.5 9.8 18.2 8.8 13.5 10.4C17.2 15 24.5 17 32 15Z" fill="#237A43"/>
@@ -184,7 +177,7 @@
           </div>
         </a>
 
-        <!-- 桌面版導覽選單（高對比純白色文字，確保所有項目清晰可見） -->
+        <!-- 桌面版導覽選單 -->
         <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-white">
           <a href="#about-preview" onclick="handleNavAction('about'); return false;" class="text-white hover:text-washi-sand transition-colors py-2">
             關於果真
@@ -208,7 +201,7 @@
           </a>
         </div>
 
-        <!-- 手機版漢堡選單按鈕（純白線條確保在鼠尾草綠背景上清楚顯示） -->
+        <!-- 手機版漢堡選單按鈕 -->
         <div class="md:hidden">
           <button
             type="button"
@@ -268,7 +261,6 @@
 
       <!-- 1. 主視覺區 (Minimalist Japanese Hero) -->
       <section class="relative py-16 sm:py-24 overflow-hidden">
-        <!-- 背景極淡植物線條裝飾 SVG -->
         <svg class="hidden lg:block absolute right-8 top-10 w-64 h-64 text-washi-olive/10 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M40 170C65 120 110 75 165 35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           <path d="M85 115C70 95 75 70 95 62C102 82 98 102 85 115Z" stroke="currentColor" stroke-width="2"/>
@@ -306,12 +298,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
             
-<!-- 2. 關於果真（首頁簡短描述 + 點擊進入詳細分頁） -->
-      <section id="about-preview" class="py-14 sm:py-20 border-t border-washi-border/70">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-            
-            <!-- 左側位置：招牌圖片 -->
+            <!-- 左側位置：招牌木瓜牛奶圖片 -->
             <div class="md:col-span-5">
               <div class="rounded-2xl border border-washi-border bg-white p-4 shadow-2xs flex flex-col items-center justify-center">
                 <div class="w-60 h-60 sm:w-64 sm:h-64 rounded-full border-2 border-washi-border bg-washi-sand/85 overflow-hidden relative flex items-center justify-center shadow-inner">
@@ -327,30 +314,6 @@
               </div>
             </div>
 
-            <!-- 右側：簡短店家介紹與進入詳細分頁按鈕 -->
-            <div class="md:col-span-7 space-y-5">
-              <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ABOUT US</span>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink">
-                關於果真
-              </h2>
-              <p class="text-washi-muted text-sm sm:text-base leading-loose">
-                「果真現打真果汁」位於嘉義縣民雄鄉三興村神農路 93 號，緊鄰國立中正大學。我們堅持每日挑選當季盛產水果，現點現切現打，鮮奶系列一律使用<strong class="text-washi-ink font-medium">統一鮮奶</strong>、布丁與多多則選用<strong class="text-washi-ink font-medium">統一布丁與養樂多</strong>，以 $25～$75 的銅板價陪伴大家每一天。
-              </p>
-              <div class="pt-2">
-                <button
-                  type="button"
-                  onclick="navigateTo('about')"
-                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-washi-ink text-washi-ink text-sm font-medium hover:bg-washi-ink hover:text-washi-bg transition-colors cursor-pointer"
-                >
-                  <span>深入了解果真故事</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
             <!-- 右側：簡短店家介紹與進入詳細分頁按鈕 -->
             <div class="md:col-span-7 space-y-5">
               <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ABOUT US</span>
@@ -398,10 +361,8 @@
             class="group max-w-2xl mx-auto rounded-2xl overflow-hidden border border-washi-border bg-white p-3 shadow-2xs hover:shadow-md hover:border-washi-olive/70 transition-all cursor-pointer"
           >
             <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#F7F3EB]">
-              <!-- 內嵌日系六大系列價目表插圖（零外部圖片連結，清晰呈現） -->
               <svg class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="果真六大飲品系列價目表縮圖">
                 <rect width="800" height="500" fill="#F7F3EB"/>
-                <!-- 看板 1：找果汁 -->
                 <rect x="34" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="34" y="54" width="114" height="42" rx="8" fill="#B85D43"/>
                 <text x="91" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找果汁</text>
@@ -414,7 +375,6 @@
                 <line x1="48" y1="288" x2="134" y2="288" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
                 <line x1="48" y1="316" x2="134" y2="316" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
 
-                <!-- 看板 2：找鮮奶 -->
                 <rect x="158" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="158" y="54" width="114" height="42" rx="8" fill="#C97E49"/>
                 <text x="215" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找鮮奶</text>
@@ -426,7 +386,6 @@
                 <line x1="172" y1="260" x2="258" y2="260" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
                 <line x1="172" y1="288" x2="258" y2="288" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
 
-                <!-- 看板 3：找養生 -->
                 <rect x="282" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="282" y="54" width="114" height="42" rx="8" fill="#5B7A5E"/>
                 <text x="339" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找養生</text>
@@ -437,7 +396,6 @@
                 <line x1="296" y1="232" x2="382" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
                 <line x1="296" y1="260" x2="382" y2="260" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
 
-                <!-- 看板 4：找多多・布丁 -->
                 <rect x="406" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="406" y="54" width="114" height="42" rx="8" fill="#55778E"/>
                 <text x="463" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="13" font-weight="700">找多多・布丁</text>
@@ -447,7 +405,6 @@
                 <line x1="420" y1="204" x2="506" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
                 <line x1="420" y1="232" x2="506" y2="232" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
 
-                <!-- 看板 5：找冰沙 -->
                 <rect x="530" y="54" width="114" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="530" y="54" width="114" height="42" rx="8" fill="#786382"/>
                 <text x="587" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="14" font-weight="700">找冰沙</text>
@@ -456,7 +413,6 @@
                 <line x1="544" y1="176" x2="630" y2="176" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
                 <line x1="544" y1="204" x2="630" y2="204" stroke="#D5CCB9" stroke-width="2" stroke-dasharray="3 3"/>
 
-                <!-- 看板 6：混搭 1~9號 -->
                 <rect x="654" y="54" width="112" height="392" rx="8" fill="#FAF8F5" stroke="#DFD7C8" stroke-width="1.8"/>
                 <rect x="654" y="54" width="112" height="42" rx="8" fill="#8C7355"/>
                 <text x="710" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-size="13" font-weight="700">混搭 1～9號</text>
@@ -569,7 +525,7 @@
         </div>
       </section>
 
-      <!-- 5. 聯絡方式與店鋪資訊 (Contact & Location - 復原為原本和紙米白底色) -->
+      <!-- 5. 聯絡方式與店鋪資訊 (Contact & Location) -->
       <section id="contact" class="py-14 sm:py-20 bg-washi-sand/55 border-t border-washi-border/70">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
@@ -635,7 +591,7 @@
               </div>
             </div>
 
-            <!-- 右側：日系地圖位置卡片 + 互動 Google Map -->
+            <!-- 右側：互動 Google Map -->
             <div class="md:col-span-6 rounded-2xl bg-white border border-washi-border overflow-hidden flex flex-col shadow-2xs min-h-[300px]">
               <iframe
                 title="果真現打真果汁 Google 地圖位置"
@@ -653,7 +609,6 @@
     </div>
 
     <!-- =======================================================
-<!-- =======================================================
          視圖 2：關於果真 詳細分頁 (#about)
          ======================================================= -->
     <div id="view-about" class="hidden fade-in py-10 sm:py-16">
@@ -859,7 +814,6 @@
        極簡日系頁尾 (Minimalist Japanese Footer - Sage Green)
        ========================================================= -->
   <footer class="border-t border-white/15 bg-[#526B56] py-10 text-center text-xs text-white/85 space-y-3">
-    <!-- 底部位置 3：Q 版紅蘋果娃娃小圓徽章 + 品牌名稱 -->
     <div class="flex items-center justify-center gap-2.5">
       <div class="w-8 h-8 rounded-full bg-white border border-white/85 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs relative">
         <img
@@ -900,12 +854,14 @@
       <span class="font-serif text-base font-bold text-white tracking-wider">果真現打真果汁</span>
     </div>
     <p>621嘉義縣民雄鄉三興村神農路93號 ｜ 電話：0958-165-067 ｜ 每日 17:00 開始營業</p>
+  </footer>
+
   <script>
     // ---------------------------------------------------------
-    // 1. 果真現打真果汁完整菜單資料（54 款品項，包含 M/L 價格、可熱飲、季節限定與風味描述）
+    // 1. 果真現打真果汁完整菜單資料
     // ---------------------------------------------------------
     const MENU_DATA = [
-      // === 找果汁 (14款) ===
+      // === 找果汁 ===
       { category: '找果汁', name: '蜂蜜汁', price: 'L $25', hot: true, seasonal: false, desc: '嚴選純天然龍眼花蜜黃金比例沖調，清甜潤喉、不膩口，溫熱飲用也十分溫潤舒心。' },
       { category: '找果汁', name: '檸檬汁', price: 'M $30 / L $35', hot: true, seasonal: false, desc: '每日新鮮現榨屏東綠檸檬，酸香純粹醒腦，可依喜好調整甜度或做成暖胃熱檸檬飲。' },
       { category: '找果汁', name: '蜂蜜檸檬汁', price: 'M $30 / L $35', hot: true, seasonal: false, desc: '新鮮檸檬汁融入醇厚花蜜，酸甜交織出清爽層次，冷飲沁涼、熱飲潤喉。' },
@@ -924,7 +880,7 @@
       { category: '找果汁', name: '番茄梅汁', price: 'L $45', hot: false, seasonal: true, desc: '爆汁番茄正面對決重磅酸梅，極致酸爽一擊必殺，直接劈開所有暑氣！' },
       { category: '找果汁', name: '蕃茄蜜汁', price: 'L $45', hot: false, seasonal: true, desc: '濃醇蜂蜜強勢收服鮮甜番茄，滑順甜潤如閃電席捲喉間，後勁拉滿。' },
 
-      // === 找鮮奶 (13款) ===
+      // === 找鮮奶 ===
       { category: '找鮮奶', name: '蜂蜜鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '香純統一鮮奶調入天然龍眼蜂蜜，溫潤甘甜、香氣迷人，傍晚微涼時點一杯熱飲最療癒。' },
       { category: '找鮮奶', name: '布丁鮮奶', price: 'L $45', hot: true, seasonal: false, desc: '整顆統一布丁與統一鮮奶現打融合，焦糖蛋香與濃醇鮮奶雙重享受，冷熱皆宜。' },
       { category: '找鮮奶', name: '西瓜鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '清甜紅西瓜汁與香醇統一鮮奶比例調和，粉嫩色澤與清爽奶香，夏日必喝消暑特調。' },
@@ -936,22 +892,22 @@
       { category: '找鮮奶', name: '綜合鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '多種當季新鮮水果與統一鮮奶一同打製，層次豐富香醇，銅板價就能享受多重營養。' },
       { category: '找鮮奶', name: '草莓鮮奶', price: 'M $65 / L $70', hot: false, seasonal: true, desc: '秋冬限定！新鮮草莓現打融入統一鮮奶，酸甜莓果香氣與粉嫩色澤讓人一喝就愛上。' },
       { category: '找鮮奶', name: '酪梨鮮奶', price: 'M $65 / L $65', hot: false, seasonal: true, desc: '嚴選完熟台灣酪梨搭配統一鮮奶，打製出如奶油般絲滑厚實的口感，營養滿分。' },
-      { category: '找鮮奶', name: '芒果鮮奶', price: 'M $60 / L $65', hot: false, seasonal: true, desc: '秋冬限定！新鮮草莓現打融入統一鮮奶，酸甜莓果香氣與粉嫩色澤讓人一喝就愛上。' },
+      { category: '找鮮奶', name: '芒果鮮奶', price: 'M $60 / L $65', hot: false, seasonal: true, desc: '夏季限定！香甜愛文芒果現打融入統一鮮奶，濃郁熱帶果香與醇厚乳香完美交融。' },
       { category: '找鮮奶', name: '柳橙鮮奶', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '新鮮現榨柳橙汁結合統一鮮奶，柑橘清香與醇厚乳香平衡得恰到好處。' },
       
-      // === 找養生 (10款，全系列可做熱飲) ===
+      // === 找養生 ===
       { category: '找養生', name: '南瓜鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '金黃香甜的熟南瓜與統一鮮奶打製，自然甘甜、口感絲滑，富含膳食纖維與胡蘿蔔素。' },
       { category: '找養生', name: '薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '慢火熬煮至軟糯的薏仁搭配統一鮮奶，清爽穀物香氣與乳香融合，日常保養首選。' },
       { category: '找養生', name: '紅豆沙鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '綿密香甜的紅豆沙與統一鮮奶現打，豆香濃郁不死甜，做成熱飲更是暖心又暖胃。' },
       { category: '找養生', name: '綠豆沙鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '古早味綿密綠豆沙融入香醇統一鮮奶，清香消暑、口感滑順，學生族群最愛的經典款。' },
-      { category: '找養生', name: '綠豆薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '軟糯薏仁與香甜紅豆沙雙重穀物搭配統一鮮奶，口感厚實溫潤，一杯就有滿滿飽足感。' },
-      { category: '找養生', name: '紅豆薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '清爽薏仁結合消暑綠豆沙與統一鮮奶，雙重穀物清香交織，順口無負擔。' },
+      { category: '找養生', name: '綠豆薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '清爽薏仁結合消暑綠豆沙與統一鮮奶，雙重穀物清香交織，順口無負擔。' },
+      { category: '找養生', name: '紅豆薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '軟糯薏仁與香甜紅豆沙雙重穀物搭配統一鮮奶，口感厚實溫潤，一杯就有滿滿飽足感。' },
       { category: '找養生', name: '南瓜薏仁鮮奶', price: 'M $40 / L $45', hot: true, seasonal: false, desc: '香甜南瓜泥與清爽薏仁融入統一鮮奶，溫潤順口、營養均衡，晚上讀書肚子餓的好夥伴。' },
       { category: '找養生', name: '芋頭鮮奶', price: 'M $55 / L $60', hot: true, seasonal: false, desc: '綿密鬆軟的蒸煮芋頭搭配統一鮮奶現打，濃郁芋香在口中化開，冷熱飲都超級滿足。' },
       { category: '找養生', name: '芋頭紅豆鮮奶', price: 'M $55 / L $60', hot: true, seasonal: false, desc: '綿密芋頭與香濃紅豆沙加上統一鮮奶現打，濃醇雙重奏，冬天來一杯熱飲幸福感爆棚。' },
       { category: '找養生', name: '芋頭薏仁鮮奶', price: 'M $55 / L $60', hot: true, seasonal: false, desc: '濃郁芋頭泥加上滑順薏仁與統一鮮奶，雙倍綿密口感，芋頭控與養生族必點組合。' },
 
-      // === 找多多・布丁 (10款) ===
+      // === 找多多・布丁 ===
       { category: '找多多・布丁', name: '鳳梨多多', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '香甜金鑽鳳梨汁搭配養樂多，酸酸甜甜超順口，幫助消化又解膩。' },
       { category: '找多多・布丁', name: '蘋果多多', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '現榨清甜蘋果汁融入養樂多，果香與乳酸微酸交融，口感輕盈無負擔。' },
       { category: '找多多・布丁', name: '檸檬多多', price: 'L $45', hot: false, seasonal: false, desc: '現榨屏東綠檸檬汁搭配養樂多，酸香明亮、沁涼暢快，吃完正餐來一杯最爽口。' },
@@ -959,11 +915,11 @@
       { category: '找多多・布丁', name: '百香果多多', price: 'M $40 / L $45', hot: false, seasonal: false, desc: '香氣濃郁的埔里百香果原汁搭配養樂多，咬得到脆脆百香果籽，酸甜開胃第一名。' },
       { category: '找多多・布丁', name: '芒果多多', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '夏季愛文芒果果泥搭配養樂多現打，濃郁熱帶果香中帶著清爽酸甜，夏日人氣王。' },
       { category: '找多多・布丁', name: '葡萄柚多多', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '鮮榨紅寶石葡萄柚加入養樂多調和，酸甜清爽、尾韻回甘，深受女同學喜愛。' },
-      { category: '找多多・布丁', name: '木瓜布丁鮮奶', price: 'L $70', hot: false, seasonal: true, desc: '鮮榨紅寶石葡萄柚加入養樂多調和，酸甜清爽、尾韻回甘，深受女同學喜愛。' },
+      { category: '找多多・布丁', name: '木瓜布丁鮮奶', price: 'L $70', hot: false, seasonal: false, desc: '招牌紅肉木瓜鮮奶升級版！加入整顆統一布丁現打，焦糖蛋香與綿密木瓜奶香雙倍濃郁。' },
       { category: '找多多・布丁', name: '柳橙多多', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '當季新鮮柳橙現榨結合養樂多，柑橘清香與乳酸酸甜交織，喝得到自然果粒感。' },
       { category: '找多多・布丁', name: '酪梨布丁鮮奶', price: 'M $75 / L $75', hot: false, seasonal: true, desc: '鎮店頂級招牌！完熟酪梨＋整顆統一布丁＋統一鮮奶現打，焦糖香與酪梨奶香濃醇無比。' },
 
-      // === 找冰沙 (8款) ===
+      // === 找冰沙 ===
       { category: '找冰沙', name: '鳳梨冰沙', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '新鮮鳳梨現打成綿密碎冰沙，果香十足、沁涼消暑，銅板價就能享受清涼暢快。' },
       { category: '找冰沙', name: '多多冰沙', price: 'L $40', hot: false, seasonal: false, desc: '整瓶養樂多現打成細緻冰沙，酸甜冰涼、入口即化，重溫最純粹的童年消暑滋味。' },
       { category: '找冰沙', name: '檸檬冰沙', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '現榨新鮮檸檬汁打製成細膩冰沙，酸香透心涼，暑氣全消的清爽之選。' },
@@ -972,7 +928,7 @@
       { category: '找冰沙', name: '草莓冰沙', price: 'M $55 / L $60', hot: false, seasonal: true, desc: '季節限定新鮮草莓現打冰沙，滿滿天然莓果酸甜與細碎冰晶，視覺與味覺雙重享受。' },
       { category: '找冰沙', name: '芒果冰沙', price: 'M $50 / L $55', hot: false, seasonal: true, desc: '當季香甜愛文芒果現打冰沙，濃郁果泥口感彷彿在吃新鮮芒果雪泥，夏日必點。' },
 
-      // === 混搭特調 1~9號 (請用數字點購) ===
+      // === 混搭特調 1~9號 ===
       { category: '混搭特調', name: '1號｜奇異果＋鳳梨＋蘋果', price: 'L $45', hot: false, seasonal: false, desc: '【點餐請報 1 號】奇異果的微酸、鳳梨的濃郁與蘋果的清甜三者交織，維他命 C 滿點的黃金果汁組合。' },
       { category: '混搭特調', name: '2號｜鳳梨＋芭樂', price: 'M $35 / L $40', hot: false, seasonal: false, desc: '【點餐請報 2 號】珍珠芭樂的綿密果香搭配金鑽鳳梨的酸甜多汁，口感濃郁順口、層次分明。' },
       { category: '混搭特調', name: '3號｜香蕉＋芭樂＋鮮奶', price: 'M $45 / L $50', hot: false, seasonal: false, desc: '【點餐請報 3 號】香濃香蕉與清香芭樂融入統一鮮奶，打製出絲滑厚實的雙果鮮奶，飽足感極佳。' },
@@ -1042,8 +998,7 @@
           reason: '每天外食少吃蔬果？香甜紅肉木瓜搭配統一鮮奶現點現打，天然酵素與乳香溫和無負擔。'
         },
         {
-          tag: '穀物暖心養生',
-          tag: '可熱飲',
+          tag: '穀物暖心養生・可熱飲',
           name: '紅豆薏仁鮮奶',
           price: 'M $40 / L $45',
           reason: '軟糯薏仁與綿密紅豆沙融入統一鮮奶，晚餐想吃輕食或天冷想暖胃時，來一杯剛剛好。'
@@ -1062,7 +1017,6 @@
       const target = validViews.includes(viewName) ? viewName : 'home';
       currentView = target;
 
-      // 切換顯示對應視圖
       validViews.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) {
@@ -1074,16 +1028,13 @@
         }
       });
 
-      // 更新網址 Hash（不觸發頁面重新載入）
       if (window.location.hash !== `#${target}`) {
         history.pushState(null, '', `#${target}`);
       }
 
-      // 捲動回頂部，提供乾淨的分頁切換體驗
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 點擊導覽列「關於果真」或「果真菜單」：若在首頁則平滑捲動至預覽區，若在其他分頁則切換至該分頁
     function handleNavAction(targetPage) {
       if (currentView === 'home') {
         const sectionId = targetPage === 'about' ? 'about-preview' : 'menu-preview';
@@ -1096,7 +1047,6 @@
       navigateTo(targetPage);
     }
 
-    // 點擊「小編每日推薦」或「聯絡方式」：確保切回首頁並捲動至指定區塊
     function scrollToHomeSection(sectionId) {
       if (currentView !== 'home') {
         navigateTo('home');
@@ -1110,7 +1060,6 @@
       }
     }
 
-    // 手機版選單開關
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('mobile-menu-btn');
@@ -1135,7 +1084,6 @@
     // 4. 小編每日推薦：情境切換與今日抽籤機
     // ---------------------------------------------------------
     function switchScenario(key) {
-      // 更新按鈕樣式與無障礙屬性
       document.querySelectorAll('.scenario-tab').forEach(btn => {
         const isSelected = btn.id === `tab-${key}`;
         btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -1146,7 +1094,6 @@
         }
       });
 
-      // 渲染 3 張情境推薦卡片
       const container = document.getElementById('scenario-cards');
       const items = SCENARIO_DATA[key] || SCENARIO_DATA.sport;
 
@@ -1173,7 +1120,6 @@
       `).join('');
     }
 
-    // 今日抽籤機：從全品項隨機抽選並附上日系暖心小語
     const FORTUNE_NOTES = [
       '【大吉・果香滿盈】今天的你適合來點自然果甜，把忙碌的節奏放慢半拍。',
       '【吉・元氣補給】現點現打的新鮮維他命，為接下來的課程與工作注入滿滿動力！',
@@ -1185,7 +1131,6 @@
       const box = document.getElementById('omikuji-box');
       const resultEl = document.getElementById('omikuji-result');
 
-      // 觸發微幅搖籤動畫
       box.classList.remove('shake-card');
       void box.offsetWidth;
       box.classList.add('shake-card');
@@ -1289,84 +1234,8 @@
     }
 
     // ---------------------------------------------------------
-    // 6. 原圖去背處理與頁面初始化
+    // 6. 頁面初始化
     // ---------------------------------------------------------
-    function renderCleanMascotLogo() {
-      const canvases = [
-        document.getElementById('header-logo-canvas'),
-        document.getElementById('footer-logo-canvas')
-      ].filter(Boolean);
-
-      // 以高解析度去背渲染原圖（image_e0da44.png）的 Q 版蘋果娃娃主體，排除周邊雜字與米灰杯身背景
-      const srcImg = new Image();
-      srcImg.crossOrigin = 'anonymous';
-      // 內嵌無雜字高解析透明去背 PNG 陣列圖層（對應原圖蘋果娃娃輪廓與色彩）
-      const cleanSvgData = `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-          <defs>
-            <radialGradient id="appleBody" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stop-color="#D95353"/>
-              <stop offset="75%" stop-color="#C83E3E"/>
-              <stop offset="100%" stop-color="#A82E2E"/>
-            </radialGradient>
-            <radialGradient id="appleGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <!-- 左上方傾斜深綠葉片 -->
-          <path d="M84 48 C65 44, 34 30, 24 12 C48 12, 74 26, 84 48 Z" fill="#237538"/>
-          <path d="M84 48 C62 36, 40 24, 24 12 C48 16, 72 30, 84 48 Z" fill="#185728" opacity="0.45"/>
-          <!-- 棕色微彎果蒂 -->
-          <path d="M86 50 C88 35, 96 22, 106 18 C110 17, 113 21, 110 25 C102 33, 94 42, 92 52 Z" fill="#8C6D46"/>
-          <!-- 右側揮起的小手臂 -->
-          <path d="M166 108 C182 102, 190 88, 185 74 C183 69, 177 71, 178 76 C181 86, 175 95, 163 101 Z" fill="#D5BA6A"/>
-          <!-- 底部雙腳 -->
-          <path d="M98 172 L96 188 L84 188 C80 188, 80 194, 85 194 L102 194 L104 172 Z" fill="#D5BA6A"/>
-          <path d="M124 171 L122 188 L134 188 C138 188, 138 194, 133 194 L116 194 L118 171 Z" fill="#D5BA6A"/>
-          <!-- 飽滿蘋果外輪廓 -->
-          <path d="M88 52 C64 42, 26 52, 26 98 C26 146, 62 178, 98 176 C134 178, 172 146, 172 98 C172 52, 128 40, 88 52 Z" fill="url(#appleBody)"/>
-          <!-- 蘋果左上角高光 -->
-          <ellipse cx="48" cy="76" rx="16" ry="11" transform="rotate(-28 48 76)" fill="url(#appleGlow)"/>
-          <!-- 中央杏黃色圓臉 -->
-          <ellipse cx="102" cy="116" rx="48" ry="40" fill="#D5BA6A"/>
-          <!-- 細彎眉毛 -->
-          <path d="M70 94 C75 89, 84 89, 88 94" stroke="#231F20" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M122 92 C127 87, 136 87, 140 92" stroke="#231F20" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <!-- 左大眼與高光 -->
-          <circle cx="78" cy="110" r="12.5" fill="#1F1D1C"/>
-          <circle cx="74" cy="105" r="4.3" fill="#FFFFFF"/>
-          <circle cx="82" cy="114" r="1.8" fill="#FFFFFF"/>
-          <!-- 右大眼與高光 -->
-          <circle cx="132" cy="108" r="12.5" fill="#1F1D1C"/>
-          <circle cx="128" cy="103" r="4.3" fill="#FFFFFF"/>
-          <circle cx="136" cy="112" r="1.8" fill="#FFFFFF"/>
-          <!-- 粉紅橢圓腮紅 -->
-          <ellipse cx="68" cy="127" rx="10" ry="5.5" fill="#D96282" opacity="0.85"/>
-          <ellipse cx="142" cy="124" rx="10" ry="5.5" fill="#D96282" opacity="0.85"/>
-          <!-- 開心微笑嘴巴與粉舌 -->
-          <path d="M94 123 C99 134, 113 134, 118 122 C110 124, 102 124, 94 123 Z" fill="#1F1D1C"/>
-          <path d="M100 129 C104 126, 110 126, 113 129 C109 133, 103 133, 100 129 Z" fill="#D96282"/>
-          <!-- 黃色吸管與深綠果汁杯 -->
-          <path d="M101 144 L106 131" stroke="#E5C83B" stroke-width="4.2" stroke-linecap="round"/>
-          <polygon points="86,143 112,146 106,169 89,166" fill="#2D5A36"/>
-          <ellipse cx="99" cy="144.5" rx="13" ry="2.6" fill="#B5BDB7"/>
-          <line x1="104" y1="150" x2="102" y2="162" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-          <!-- 捧著杯子的左手臂 -->
-          <path d="M76 144 C78 152, 84 156, 92 155" stroke="#D5BA6A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-        </svg>
-      `)}`;
-
-      srcImg.onload = () => {
-        canvases.forEach(canvas => {
-          const ctx = canvas.getContext('2d');
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(srcImg, 0, 0, canvas.width, canvas.height);
-        });
-      };
-      srcImg.src = cleanSvgData;
-    }
-
     function syncViewFromHash() {
       const hash = window.location.hash.replace('#', '');
       if (hash === 'about' || hash === 'menu') {
@@ -1379,7 +1248,6 @@
     window.addEventListener('popstate', syncViewFromHash);
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderCleanMascotLogo();
       switchScenario('sport');
       renderMenuGrid();
       syncViewFromHash();
