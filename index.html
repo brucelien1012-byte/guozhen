@@ -306,13 +306,51 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
             
-<div class="w-60 h-60 sm:w-64 sm:h-64 rounded-full border-2 border-washi-border bg-washi-sand/85 overflow-hidden relative flex items-center justify-center shadow-inner">
-  <img
-    src="957869681_1589835836283333_7767810905948225257_n.jpg"
-    alt="果真現打真果汁招牌木瓜牛奶"
-    class="w-full h-full object-cover object-center"
-  />
-</div>
+<!-- 2. 關於果真（首頁簡短描述 + 點擊進入詳細分頁） -->
+      <section id="about-preview" class="py-14 sm:py-20 border-t border-washi-border/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            
+            <!-- 左側位置：招牌圖片 -->
+            <div class="md:col-span-5">
+              <div class="rounded-2xl border border-washi-border bg-white p-4 shadow-2xs flex flex-col items-center justify-center">
+                <div class="w-60 h-60 sm:w-64 sm:h-64 rounded-full border-2 border-washi-border bg-washi-sand/85 overflow-hidden relative flex items-center justify-center shadow-inner">
+                  <img
+                    src="957869681_1589835836283333_7767810905948225257_n.jpg"
+                    alt="果真現打真果汁招牌木瓜牛奶"
+                    class="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <span class="text-xs font-serif tracking-[0.2em] text-washi-muted mt-3">
+                  新鮮・營養・健康
+                </span>
+              </div>
+            </div>
+
+            <!-- 右側：簡短店家介紹與進入詳細分頁按鈕 -->
+            <div class="md:col-span-7 space-y-5">
+              <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ABOUT US</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-washi-ink">
+                關於果真
+              </h2>
+              <p class="text-washi-muted text-sm sm:text-base leading-loose">
+                「果真現打真果汁」位於嘉義縣民雄鄉三興村神農路 93 號，緊鄰國立中正大學。我們堅持每日挑選當季盛產水果，現點現切現打，鮮奶系列一律使用<strong class="text-washi-ink font-medium">統一鮮奶</strong>、布丁與多多則選用<strong class="text-washi-ink font-medium">統一布丁與養樂多</strong>，以 $25～$75 的銅板價陪伴大家每一天。
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('about')"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-washi-ink text-washi-ink text-sm font-medium hover:bg-washi-ink hover:text-washi-bg transition-colors cursor-pointer"
+                >
+                  <span>深入了解果真故事</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
             <!-- 右側：簡短店家介紹與進入詳細分頁按鈕 -->
             <div class="md:col-span-7 space-y-5">
               <span class="text-xs font-medium tracking-[0.2em] text-washi-olive uppercase">ABOUT US</span>
@@ -615,6 +653,7 @@
     </div>
 
     <!-- =======================================================
+<!-- =======================================================
          視圖 2：關於果真 詳細分頁 (#about)
          ======================================================= -->
     <div id="view-about" class="hidden fade-in py-10 sm:py-16">
@@ -641,13 +680,15 @@
             </p>
           </header>
 
-<div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl border-2 border-washi-border bg-white overflow-hidden relative flex items-center justify-center shrink-0 shadow-2xs">
-  <img
-    src="957869681_1589835836283333_7767810905948225257_n.jpg"
-    alt="果真現打真果汁招牌木瓜牛奶"
-    class="w-full h-full object-cover object-center"
-  />
-</div>
+          <!-- 招牌木瓜牛奶品牌展示橫幅 -->
+          <div class="rounded-xl border border-washi-border bg-washi-sand/75 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
+            <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl border-2 border-washi-border bg-white overflow-hidden relative flex items-center justify-center shrink-0 shadow-2xs">
+              <img
+                src="957869681_1589835836283333_7767810905948225257_n.jpg"
+                alt="果真現打真果汁招牌木瓜牛奶"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
             <div class="text-center sm:text-left space-y-2 max-w-md">
               <p class="font-serif text-lg font-bold text-washi-ink">「新鮮・營養・健康」</p>
               <p class="text-xs sm:text-sm text-washi-muted leading-relaxed">
